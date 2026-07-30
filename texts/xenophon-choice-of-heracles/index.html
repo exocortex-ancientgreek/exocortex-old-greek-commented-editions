@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en" data-theme="sepia" data-nums="on" data-marks="on" data-voc="off" data-novocab="on" data-notes="on" data-order="tnv" data-flow="off" data-focus="off" data-span="one" data-sup="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xenophon, Memorabilia 2.1.21–34: The Choice of Heracles</title>
+<meta name="description" content="Xenophon, Memorabilia 2.1.21–34: The Choice of Heracles — a page-by-page reading edition: hover a word for the commentary, click it for Alpheios.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2efe4; --paper:#fffdf6; --ink:#1d1c18; --muted:#7a7566; --rule:#e6e0cc;
+  --accent:#6b5a2e; --head:#2f3b2f; --headink:#f1ecda; --mark:#ffe89a; --underline:#cabb92;
+  --fs:21px; --lh:1.95;
+}
+html[data-theme="light"]{ --bg:#f3f4f6; --paper:#fff; --ink:#16181d; --muted:#6b7280; --rule:#e5e7eb; --head:#1f2937; --headink:#f9fafb; --underline:#c9cdd4; }
+html[data-theme="dark"]{ --bg:#101216; --paper:#1b1e24; --ink:#e6e3da; --muted:#9aa0aa; --rule:#2c313a; --accent:#c8ab6a; --head:#0f1114; --headink:#e6e3da; --mark:#5a4a1c; --underline:#575d69; }
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,Segoe UI,Roboto,sans-serif;display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+header.site{background:var(--head);color:var(--headink);flex:0 0 auto}
+header .wrap{max-width:2000px;margin:0 auto;padding:9px 18px;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font-size:15.5px;font-weight:600}
+header .byline{margin:1px 0 0;font-size:12px;opacity:.7}
+header .grow{flex:1}
+.btn{font:inherit;font-size:12.5px;padding:5px 9px;border:1px solid #ffffff2e;background:#ffffff12;color:inherit;border-radius:7px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#ffffff20}
+.btn.on{background:var(--headink);color:var(--head);border-color:transparent}
+
+/* ── Сторінка гортається, не скролиться. Текст ліворуч, словник — колонкою
+      праворуч (вимикається). Коментар — попап біля слова, по одинарному кліку. ── */
+main{flex:1 1 auto;display:flex;flex-direction:column;max-width:2000px;width:100%;margin:0 auto;padding:20px 20px 0;min-height:0}
+/* Лист НЕ скролиться сам: інакше виходить два вкладені скроли (лист + словник).
+   Кожна колонка їздить окремо у межах сторінки фіксованої висоти. */
+.sheet{flex:1 1 auto;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:26px 30px 22px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+/* обгортка #pages мусить сама тягнутися на всю висоту листа, інакше
+   height:100% у .pg впирається в її auto-висоту й скролиться лист */
+#pages{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.pg{display:flex;flex-direction:column;height:100%;min-height:0}
+/* авторський display перебиває атрибут hidden — без цього всі сторінки в потоці */
+.pg[hidden]{display:none}
+/* flex, а не grid: ширина належить самому блоку, тому текст лишається широким
+   у будь-якій позиції — і всі шість порядків колонок працюють без окремих правил */
+.pgbody{flex:1 1 auto;display:flex;gap:0 30px;align-items:stretch;min-height:0}
+.txt{flex:1 1 0;min-width:22em}
+.notes{flex:1 1 21em;max-width:30em}
+.voc{flex:1 1 18em;max-width:27em}
+html[data-notes="off"] .notes{display:none}
+html[data-order="tnv"] .txt{order:1} html[data-order="tnv"] .notes{order:2} html[data-order="tnv"] .voc{order:3}
+html[data-order="tvn"] .txt{order:1} html[data-order="tvn"] .voc{order:2}   html[data-order="tvn"] .notes{order:3}
+html[data-order="ntv"] .notes{order:1} html[data-order="ntv"] .txt{order:2} html[data-order="ntv"] .voc{order:3}
+html[data-order="vtn"] .voc{order:1}   html[data-order="vtn"] .txt{order:2} html[data-order="vtn"] .notes{order:3}
+html[data-order="nvt"] .notes{order:1} html[data-order="nvt"] .voc{order:2} html[data-order="nvt"] .txt{order:3}
+html[data-order="vnt"] .voc{order:1}   html[data-order="vnt"] .notes{order:2} html[data-order="vnt"] .txt{order:3}
+html[data-voc="off"] .voc{display:none}
+/* коментар-only видання: ховаємо всю vocab-хромованість (колонка вже прихована data-voc). */
+html[data-novocab="on"] #tVoc,html[data-novocab="on"] #tSwap,html[data-novocab="on"] #tCore,html[data-novocab="on"] #tVlink,html[data-novocab="on"] #tMissing{display:none}
+html[data-focus="on"] header.site{display:none}
+#unfocus{position:fixed;top:10px;right:14px;z-index:75;display:none;border:1px solid var(--rule);background:var(--paper);color:var(--ink);opacity:.7}
+#unfocus:hover{opacity:1}
+html[data-focus="on"] #unfocus{display:block}
+.txt{min-width:0;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-right:10px}
+.spk{margin:.75em 0 .2em;font-family:Inter,sans-serif;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);opacity:.85;font-weight:600}
+.lines > .spk:first-child{margin-top:0}
+html[data-flow="on"] .spk{display:block}
+.ptitle{margin:0 0 16px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.chnote-btn{margin-inline-start:12px;border:0;background:transparent;color:var(--accent);font-family:Inter,sans-serif;font-size:11.5px;font-weight:500;letter-spacing:.02em;text-transform:none;cursor:pointer;padding:1px 0;border-bottom:1px dotted var(--accent);vertical-align:middle}
+.chnote-btn::before{content:"❝ "}
+.chnote-btn:hover{opacity:.7}
+dialog#chnote{border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);max-width:640px;width:calc(100% - 32px);max-height:82vh;padding:22px 26px}
+dialog#chnote::backdrop{background:#0007}
+dialog#chnote h3{margin:0 0 12px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+dialog#chnote .chnotebody{font-size:14.5px;line-height:1.62;max-height:64vh;overflow-y:auto;overscroll-behavior:contain}
+dialog#chnote .chnotebody p{margin:0 0 10px;text-align:justify}
+dialog#chnote .chnotebody p:last-child{margin:0}
+dialog#chnote .chnote-fig{margin:16px 0 0;text-align:center}
+dialog#chnote .chnote-fig img{max-width:100%;height:auto;border:1px solid var(--rule);border-radius:6px;background:#fff}
+dialog#chnote .chnote-fig figcaption{margin-top:6px;font-size:12px;color:var(--muted);font-style:italic}
+.lines{font-family:"Gentium Plus","Palatino Linotype",Cardo,Georgia,serif;font-size:var(--fs);line-height:var(--lh);max-width:36em;margin:0 auto}
+.ln{display:flex;gap:14px;align-items:baseline}
+.ln .num{flex:0 0 1.8em;text-align:right;font-family:Inter,sans-serif;font-size:11px;color:var(--muted);opacity:.55;user-select:none;font-variant-numeric:tabular-nums}
+/* ховаємо лише «німі» номери: на номері з коментарем висить сам коментар,
+   сховати його = втратити доступ до нотатки */
+html[data-nums="off"] .ln .num:not(.w){visibility:hidden}
+.ln .t{flex:1}
+/* Склеєний текст: друковані переноси зникають, номери стають надрядковими.
+   Для прози читається природніше; для віршів лишається порядковий режим. */
+html[data-flow="on"] .lines{display:block}
+html[data-flow="on"] .ln{display:inline}
+html[data-flow="on"] .ln .t{display:inline}
+html[data-flow="on"] .ln .t::after{content:" "}
+/* склеєний перенос: дефіс зникає, пробіл між рядками теж */
+html[data-flow="on"] .ln.hyph .hy{display:none}
+html[data-flow="on"] .ln.hyph .t::after{content:""}
+html[data-flow="on"] .ln.hyph + .ln .num:not(.w){display:none}
+html[data-flow="on"] .ln .num{display:inline;flex:none;font-size:10px;vertical-align:super;margin-right:2px;opacity:.45}
+/* і тут теж лише «німі»: номер із коментарем — єдиний спосіб його відкрити */
+html[data-flow="on"][data-nums="off"] .ln .num:not(.w){display:none}
+.w,.p{border-radius:2px}
+/* підкреслення = є коментар; приглушене, бо під ним третина слів */
+html[data-marks="on"] .w{border-bottom:1px dotted var(--underline)}
+.w:hover,.w.on,.w.wlit{background:var(--mark);border-bottom-color:transparent}
+.w{cursor:pointer}
+
+/* Словник сторінки — колонка праворуч від тексту. Ширина ~24em: у ній більшість
+   статей лягає в один рядок, тому колонка вдвічі нижча, ніж у вузькій. */
+/* На щільних сторінках 40+ статей вищі за екран. Прокручується САМЕ СЛОВНИК, а не
+   сторінка: текст лишається на місці цілим. Це не випадок DCC — там незалежний
+   скрол ламав відповідність нотаток рядкам, а словнику нема з чим вирівнюватися. */
+.notes{border-inline-start:1px solid var(--rule);padding-inline-start:24px;font-size:13.2px;line-height:1.55;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.notes h3{margin:0 0 10px;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.sn{display:grid;grid-template-columns:2em 1fr;gap:0 8px;margin:0 0 .55em;padding:2px 5px;margin-left:-5px;border-radius:5px;scroll-margin:8px}
+.sn .snref{font-size:10.5px;text-align:right;color:var(--muted);opacity:.5;padding-top:.25em;font-variant-numeric:tabular-nums}
+.sn b{font-family:"Gentium Plus",Georgia,serif;font-weight:600;font-size:14.6px}
+.sn.lit{background:var(--mark)}
+.sn.lit .snref{opacity:1;color:var(--accent)}
+.voc{border-inline-start:1px solid var(--rule);padding-inline-start:26px;font-size:13px;line-height:1.45;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.voc h3{margin:0 0 10px;font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.voc dl{margin:0}
+.voc dl div{margin:0 0 5px}
+.voc dt{display:inline;font-family:"Gentium Plus",Georgia,serif;font-size:14.6px}
+.voc dd{display:inline;margin:0 0 0 .35em;color:var(--muted);font-size:12.6px}
+/* Фіча 1: «додаткові» статті — слова цієї сторінки, чия стаття надрукована десь
+   інде в книжці. Сховані, поки не натиснеш кнопку; тоді помічені акцентом. */
+/* Додаткові статті (фіча 1) вмішані в алфавітний список; до кнопки приховані,
+   з кнопкою — нарівні з рештою, без окремої мітки. */
+.voc .vx{display:none}
+html[data-missing="on"] .voc .vx{display:block}
+html[data-sup="off"] .voc .vsup{display:none}
+/* Фіча 2: зв'язок слово↔стаття світиться лише коли ввімкнено кнопкою */
+html[data-vlink="on"] .w,html[data-vlink="on"] .p[data-v]{cursor:help}
+html[data-vlink="on"] [data-v].vlit{background:var(--mark);border-bottom-color:transparent;border-radius:2px}
+html[data-vlink="on"] .voc div.vlit{background:var(--mark);border-radius:3px;box-shadow:0 0 0 3px var(--mark)}
+/* core-слова показуються нарівні з рештою — окремої мітки й приглушення нема,
+   клас лишається лише щоб перемикач міг їх сховати */
+
+/* Коментар — попап біля слова: ніякого руху очей, і не з'їдає постійне місце
+   внизу. Стійкий саме тому, що відкривається кліком, а не наведенням. */
+#pop{position:fixed;z-index:80;max-width:min(430px,92vw);background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:0 6px 26px #00000022;padding:11px 30px 11px 14px;font-size:13.6px;line-height:1.58;display:none}
+#pop b{font-family:"Gentium Plus",Georgia,serif;font-weight:600;font-size:15.4px}
+#pop .x{position:absolute;top:3px;right:4px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;line-height:1;padding:4px 6px;border-radius:5px}
+#pop .x:hover{color:var(--ink);background:#0000000d}
+/* Попап може містити кілька частин — коментар і словникову статтю разом. */
+#pop .pop-sec + .pop-sec{margin-top:9px;padding-top:9px;border-top:1px solid var(--rule)}
+#pop .pop-voc b{font-size:14.6px}
+/* Схований словник → слово клікабельне для попапа зі статтею (підказка курсором). */
+html[data-voc="off"] .p[data-v]{cursor:pointer}
+
+nav.pager{flex:0 0 auto;max-width:2000px;width:100%;margin:0 auto;padding:12px 18px 18px;display:flex;gap:10px;align-items:center;justify-content:center;color:var(--muted);font-size:13px}
+nav.pager .btn{border-color:var(--rule);background:transparent;color:var(--ink)}
+nav.pager select{font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink);max-width:270px}
+nav.pager .of{font-variant-numeric:tabular-nums}
+nav.pager .span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+/* кілька сторінок поспіль: аркуш знову скролиться, а колонки — ні */
+html[data-span="many"] .sheet{overflow:auto}
+/* Розворот = ОДНА сторінка: рядки, коментар і словник кількох сторінок
+   зливаються у три наскрізні колонки (див. mergeInto/restoreAll у скрипті).
+   Стопка окремих блоків замість цього — саме те, чого робити не треба. */
+/* Розворот лишається ОДНІЄЮ сторінкою з трьома колонками, тож і скрол той самий:
+   аркуш не їде, кожна колонка крутиться сама. Окремих правил для багатьох
+   сторінок не треба — вони лишилися від старої «стопки» і лише все ламали. */
+.pbrk{margin:14px 0 10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);opacity:.5;border-top:1px dotted var(--rule);padding-top:8px}
+.voc .pbrk,.notes .pbrk{margin:12px 0 8px}
+
+dialog#info{border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);max-width:560px;width:calc(100% - 32px);padding:22px 24px}
+dialog#info::backdrop{background:#0007}
+dialog#info h3{margin:0 0 12px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+dialog#info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:13.5px;line-height:1.5}
+dialog#info dt{color:var(--muted)} dialog#info dd{margin:0} dialog#info a{color:var(--accent)}
+dialog#info .credit{font-size:12.8px;color:var(--muted);line-height:1.55;margin:14px 0 0}
+dialog{position:relative}
+.dlg-x{position:absolute;top:10px;right:12px;width:32px;height:32px;line-height:1;font-size:22px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;opacity:.65}
+.dlg-x:hover{opacity:1}
+dialog#info .close{margin-top:16px;width:100%;border-color:var(--rule);background:transparent;color:var(--ink)}
+dialog#core{border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);max-width:860px;width:calc(100% - 32px);max-height:80vh;padding:22px 24px}
+dialog#core::backdrop{background:#0007}
+dialog#core h3{margin:0 0 6px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+dialog#core p.sub{margin:0 0 14px;font-size:13px;color:var(--muted);font-style:italic}
+dialog#core dl{columns:2;column-gap:34px;margin:0;font-size:13.4px;line-height:1.5}
+dialog#core dl div{break-inside:avoid;margin:0 0 5px}
+dialog#core dt{display:inline;font-family:"Gentium Plus",Georgia,serif;font-size:14.6px}
+dialog#core dd{display:inline;margin:0;color:var(--muted);font-size:12.8px}
+@media(max-width:640px){ dialog#core dl{columns:1} }
+dialog#core i{opacity:.5;font-style:normal;font-size:11px}
+dialog#intro{border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);max-width:720px;width:calc(100% - 32px);max-height:82vh;padding:22px 26px}
+dialog#intro::backdrop{background:#0007}
+dialog#intro h3{margin:0 0 12px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+dialog#intro .introbody{font-size:14.5px;line-height:1.62;max-height:64vh;overflow-y:auto;overscroll-behavior:contain}
+dialog#intro .introbody h4{margin:18px 0 6px;font-family:"Gentium Plus",Georgia,serif;font-size:16.5px;font-weight:600;color:var(--head)}
+dialog#intro .introbody h4:first-child{margin-top:0}
+dialog#intro .introbody p{margin:0 0 9px;text-align:justify}
+dialog#abbr{border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);max-width:640px;width:calc(100% - 32px);max-height:82vh;padding:22px 26px}
+dialog#abbr::backdrop{background:#0007}
+dialog#abbr h3{margin:0 0 12px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+dialog#abbr .abbrbody{margin:0;font-size:13.4px;line-height:1.5;max-height:64vh;overflow-y:auto;overscroll-behavior:contain;columns:2;column-gap:34px}
+dialog#abbr .abbrbody div{break-inside:avoid;margin:0 0 5px}
+dialog#abbr .abbrbody dt{display:inline;font-weight:600;font-family:"Gentium Plus",Georgia,serif}
+dialog#abbr .abbrbody dd{display:inline;margin:0 0 0 .4em;color:var(--muted)}
+@media(max-width:640px){ dialog#abbr .abbrbody{columns:1} }
+dialog#allnotes{border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);max-width:680px;width:calc(100% - 32px);max-height:78vh;padding:22px 24px}
+dialog#allnotes::backdrop{background:#0007}
+dialog#allnotes h3{margin:0 0 12px;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+dialog#allnotes .body{font-size:13.6px;line-height:1.58;margin:0 0 .6em;padding-bottom:.6em;border-bottom:1px solid var(--rule)}
+dialog#allnotes .body:last-of-type{border-bottom:0}
+dialog#allnotes .body b{font-family:"Gentium Plus",Georgia,serif;font-weight:600;font-size:15.2px}
+dialog#allnotes .close{margin-top:14px;width:100%;border-color:var(--rule);background:transparent;color:var(--ink)}
+
+@media(max-width:900px){
+  /* .pgbody — flex, тож на вузьких стосуємо колонки ВЕРТИКАЛЬНО (grid-* тут не діяв,
+     через що словник накладався на текст). За замовчуванням колонки сховані (JS),
+     показуються попапом; якщо ввімкнути — лягають під текстом. */
+  .pgbody{flex-direction:column;gap:0}
+  .sheet{overflow:auto}
+  .pg{height:auto;min-height:100%}
+  .txt,.voc,.notes{max-width:none;flex:0 0 auto}
+  .txt,.voc{overflow:visible;min-height:0;padding-right:0}
+  .notes,.voc{border-left:0;border-inline-start:0;border-top:1px solid var(--rule);padding:16px 0 0;margin-top:18px;overflow:visible}
+  .voc dl{column-width:200px;column-gap:24px}
+  .voc dl div{break-inside:avoid}
+  .sheet{padding:20px 16px}
+  main{padding:12px 10px 0}
+  /* гортач не влазить у 375px: селектор сторінки має стискатися */
+  nav.pager{flex-wrap:wrap;padding:10px 10px 14px;gap:8px}
+  nav.pager select{max-width:150px;flex:0 1 auto;min-width:0}
+}
+@media print{ header.site,nav.pager{display:none} .pg[hidden]{display:block!important} body{background:#fff} .sheet{border:0;overflow:visible} }
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <div>
+      <a href="../../index.html" style="color:inherit;opacity:.7;font-size:12px;text-decoration:none">← all editions</a>
+      <h1>Xenophon, Memorabilia 2.1.21–34: The Choice of Heracles</h1>
+      <p class="byline">Josiah Renick Smith (1903)</p>
+    </div>
+    <span class="grow"></span>
+    <button class="btn" id="tNotes" title="Show the commentary as a column">Commentary</button>
+    <button class="btn" id="tVoc" title="Show the running vocabulary for this page">Vocabulary</button>
+    <button class="btn" id="tSwap" title="Swap the two side columns">⇄</button>
+    
+    <button class="btn" id="tVlink" title="Point at a word to light its dictionary entry (and back)">Link</button>
+    
+    <button class="btn" id="tMissing" title="Also gloss words on this page that the book defines on another page">+gloss</button>
+    <button class="btn" id="tAll" title="Show every note on this page at once">All notes</button>
+    <button class="btn" id="tFlow" title="Run the text on, ignoring the print line breaks">¶</button>
+    <button class="btn" id="tMarks" title="Underline words that carry a note">⌇</button>
+    <button class="btn" id="tNums" title="Line numbers">№</button>
+    <button class="btn" id="tMinus" title="Smaller">A−</button>
+    <button class="btn" id="tPlus" title="Larger">A+</button>
+    <button class="btn" id="tTheme" title="Theme">◐</button>
+    <button class="btn" id="tFocus" title="Hide the top bar (Esc to bring it back)">⤢</button>
+    <button class="btn" id="tAlph" title="Alpheios: click any word for dictionary and morphology">α</button>
+    
+    
+    <button class="btn" id="tInfo" title="About">ⓘ</button>
+  </div>
+</header>
+
+<main>
+  <div class="sheet">
+    <div id="pages" class="alpheios-enabled" lang="grc"><article class="pg" id="p1" data-page="1">
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">21</span><span class="t"><span class="p">καὶ</span> <span class="w" data-n="n1">Πρόδικος</span> <span class="p">δὲ</span> <span class="p">ὁ</span> <span class="p">σοφὸς</span> <span class="p">ἐν</span> <span class="p">τῷ</span> <span class="p">συγγράμματι</span> <span class="p">τῷ</span> <span class="p">περὶ</span> <span class="p">Ἡρακλέους,</span> <span class="p">ὅπερ</span> <span class="p">δὴ</span> <span class="p">καὶ</span> <span class="p">πλείστοις</span> <span class="w" data-n="n2">ἐπιδείκνυται,</span> <span class="p">ὡσαύτως</span> <span class="p">περὶ</span> <span class="p">τῆς</span> <span class="p">ἀρετῆς</span> <span class="p">ἀποφαίνεται,</span> <span class="w" data-n="n3">ὧδέ</span> <span class="w" data-n="n3">πως</span> <span class="p">λέγων,</span> <span class="p">ὅσα</span> <span class="p">ἐγὼ</span> <span class="p">μέμνημαι.</span> <span class="p">φησὶ</span> <span class="p">γὰρ</span> <span class="p">Ἡρακλέα,</span> <span class="p">ἐπεὶ</span> <span class="w" data-n="n4">ἐκ</span> <span class="w" data-n="n4">παίδων</span> <span class="p">εἰς</span> <span class="p">ἥβην</span> <span class="p">ὡρμᾶτο,</span> <span class="p">ἐν</span> <span class="p">ᾗ</span> <span class="p">οἱ</span> <span class="p">νέοι</span> <span class="p">ἤδη</span> <span class="p">αὐτοκράτορες</span> <span class="p">γιγνόμενοι</span> <span class="p">δηλοῦσιν</span> <span class="p">εἴτε</span> <span class="p">τὴν</span> <span class="p">διʼ</span> <span class="p">ἀρετῆς</span> <span class="w" data-n="n5">ὁδὸν</span> <span class="p">τρέψονται</span> <span class="p">ἐπὶ</span> <span class="p">τὸν</span> <span class="p">βίον</span> <span class="p">εἴτε</span> <span class="p">τὴν</span> <span class="p">διὰ</span> <span class="p">κακίας,</span> <span class="w" data-n="n6">ἐξελθόντα</span> <span class="p">εἰς</span> <span class="p">ἡσυχίαν</span> <span class="p">καθῆσθαι</span> <span class="p">ἀποροῦντα</span> <span class="p">ποτέραν</span> <span class="p">τῶν</span> <span class="p">ὁδῶν</span> <span class="w" data-n="n7">τράπηται·</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n1"><span class="snref">21</span><span class="snb"><b>Πρόδικος</b>: of Ceos, a contemporary of Socrates and Xenophon, the latter of whom may have heard him recite his apologue of Hercules at Thebes, in the course of a professional tour. Socrates spoke of him with respect, and in Plato several times calls himself a hearer of Prodicus. The σύγγραμμα περὶ Ἡρακλέους was a part of a larger work entitled Ὧραι.</span></div><div class="sn" id="n2"><span class="snref">21</span><span class="snb"><b>ἐπιδείκνυται</b>: exhibits, “recites.” The exhibition or “show” speeches of the Sophists were generally called ἐπιδείξεις.</span></div><div class="sn" id="n3"><span class="snref">21</span><span class="snb"><b>ὧδέ πως</b>: see on τοιάδε τις i. 1. 1.</span></div><div class="sn" id="n4"><span class="snref">21</span><span class="snb"><b>ἐκ παίδων</b>: from childhood, concrete for abstract. For the accent of παίδων, see G. 128; H. 172 a.</span></div><div class="sn" id="n5"><span class="snref">21</span><span class="snb"><b>ὁδόν</b>: for the case, see on ἣν 11.</span></div><div class="sn" id="n6"><span class="snref">21</span><span class="snb"><b>ἐξελθόντα κτλ.</b>: Cf. nam quod Herculem Prodicus dicit, ut est apud Xenophontem,—exisse in solitudinem atque ibi sedentem diu secum multumque dubitasse etc. Cic. de Off. i. 32. 118.</span></div><div class="sn" id="n7"><span class="snref">21</span><span class="snb"><b>τράπηται</b>: for the interr. subjv. retained in indir. question, see G. 1490; H. 933.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p2" data-page="2" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">22</span><span class="t"><span class="p">καὶ</span> <span class="p">φανῆναι</span> <span class="p">αὐτῷ</span> <span class="p">δύο</span> <span class="p">γυναῖκας</span> <span class="p">προσιέναι</span> <span class="p">μεγάλας,</span> <span class="p">τὴν</span> <span class="p">μὲν</span> <span class="p">ἑτέραν</span> <span class="p">εὐπρεπῆ</span> <span class="p">τε</span> <span class="w" data-n="n8">ἰδεῖν</span> <span class="p">καὶ</span> <span class="p">ἐλευθέριον</span> <span class="p">φύσει,</span> <span class="p">κεκοσμημένην</span> <span class="p">τὸ</span> <span class="p">μὲν</span> <span class="p">σῶμα</span> <span class="p">καθαρότητι,</span> <span class="p">τὰ</span> <span class="p">δὲ</span> <span class="p">ὄμματα</span> <span class="p">αἰδοῖ,</span> <span class="p">τὸ</span> <span class="p">δὲ</span> <span class="p">σχῆμα</span> <span class="p">σωφροσύνῃ,</span> <span class="w" data-n="n9">ἐσθῆτι</span> <span class="p">δὲ</span> <span class="p">λευκῇ,</span> <span class="p">τὴν</span> <span class="p">δʼ</span> <span class="p">ἑτέραν</span> <span class="w" data-n="n10">τεθραμμένην</span> <span class="p">μὲν</span> <span class="w" data-n="n10">εἰς</span> <span class="w" data-n="n10">πολυσαρκίαν</span> <span class="w" data-n="n10">τε</span> <span class="w" data-n="n10">καὶ</span> <span class="w" data-n="n10">ἁπαλότητα,</span> <span class="w" data-n="n11">κεκαλλωπισμένην</span> <span class="p">δὲ</span> <span class="p">τὸ</span> <span class="p">μὲν</span> <span class="p">χρῶμα</span> <span class="p">ὥστε</span> <span class="p">λευκοτέραν</span> <span class="p">τε</span> <span class="p">καὶ</span> <span class="p">ἐρυθροτέραν</span> <span class="w" data-n="n12">τοῦ</span> <span class="p">ὄντος</span> <span class="w" data-n="n13">δοκεῖν</span> <span class="p">φαίνεσθαι,</span> <span class="p">τὸ</span> <span class="p">δὲ</span> <span class="p">σχῆμα</span> <span class="p">ὥστε</span> <span class="p">δοκεῖν</span> <span class="w" data-n="n14">ὀρθοτέραν</span> <span class="p">τῆς</span> <span class="p">φύσεως</span> <span class="p">εἶναι,</span> <span class="p">τὰ</span> <span class="p">δὲ</span> <span class="p">ὄμματα</span> <span class="p">ἔχειν</span> <span class="p">ἀναπεπταμένα,</span> <span class="p">ἐσθῆτα</span> <span class="p">δὲ</span> <span class="p">ἐξ</span> <span class="p">ἧς</span> <span class="p">ἂν</span> <span class="p">μάλιστα</span> <span class="w" data-n="n15">ὥρα</span> <span class="w" data-n="n16">διαλάμποι·</span> <span class="p">κατασκοπεῖσθαι</span> <span class="p">δὲ</span> <span class="p">θαμὰ</span> <span class="p">ἑαυτήν,</span> <span class="w" data-n="n17">ἐπισκοπεῖν</span> <span class="p">δὲ</span> <span class="p">καὶ</span> <span class="p">εἴ</span> <span class="p">τις</span> <span class="p">ἄλλος</span> <span class="p">αὐτὴν</span> <span class="p">θεᾶται,</span> <span class="p">πολλάκις</span> <span class="p">δὲ</span> <span class="p">καὶ</span> <span class="p">εἰς</span> <span class="p">τὴν</span> <span class="p">ἑαυτῆς</span> <span class="p">σκιὰν</span> <span class="p">ἀποβλέπειν.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n8"><span class="snref">22</span><span class="snb"><b>ἰδεῖν</b>: for the limiting inf. with adjs., see G. 1528; H. 952. Cf. i. 6. 9; iii. 8. 8.</span></div><div class="sn" id="n9"><span class="snref">22</span><span class="snb"><b>ἐσθῆτι</b>: const. with κεκοσμημένην.</span></div><div class="sn" id="n10"><span class="snref">22</span><span class="snb"><b>τεθραμμένην εἰς πολυσαρκίαν τε καὶ ἁπαλότητα</b>: pampered up to plumpness and delicacy.</span></div><div class="sn" id="n11"><span class="snref">22</span><span class="snb"><b>κεκαλλωπισμένην δὲ τὸ μὲν χρῶμα κτλ.</b>: this sent. does not correspond to the previous one, either in the order of the clauses or in the words themselves. Xenophon seems often to have avoided complete uniformity in the parallel clauses of a rhetorical period; though it certainly might have been justified here, as being quite in keeping with the character of professional declamations, which abounded in antitheses.</span></div><div class="sn" id="n12"><span class="snref">22</span><span class="snb"><b>τοῦ ὄντος, τῆς φύσεως</b>: equivalent to ἢ ἦν, ἢ ἐπεφύκει. See Kr. Spr. 47. 27. 2.</span></div><div class="sn" id="n13"><span class="snref">22</span><span class="snb"><b>ὥστε δοκεῖν φαίνεσθαι</b>: cf. ἐκπλαγέντες τῷ δόξαι μέγαν τε καὶ καλὸν φανῆναι τὸν Κῦρον Cyr. viii. 3. 14.</span></div><div class="sn" id="n14"><span class="snref">22</span><span class="snb"><b>ὀρθοτέραν</b>: more erect, in order to appear taller. Tallness was esteemed by the Greeks. Cf., on the passage, ἰδών ποτε αὐτὴν ἐντετριμμένην πολλῷ ψιμυθίῳ (white lead), ὅπως λευκοτέρα ἔτι δοκοίη εἶναι ἢ ἦν, πολλῇ δὲ ἐγχούσῃ (red dye, from the plant anchusa), ὅπως ἐρυθροτέρα φαίνοιτο τῆς ἀληθείας, ὑποδήματα δʼ ἔχουσαν ὑψηλά, ὅπως μείζων δοκοίη εἶναι ἢ ἐπεφύκει Oec. x. 2, where Ischomachus is describing his youthful wife.</span></div><div class="sn" id="n15"><span class="snref">22</span><span class="snb"><b>ὥρα</b>: youthful beauty, with art. omitted.</span></div><div class="sn" id="n16"><span class="snref">22</span><span class="snb"><b>διαλάμποι</b>: for the potential opt. in rel. final clauses, see G. 1367; H. 937 a.</span></div><div class="sn" id="n17"><span class="snref">22</span><span class="snb"><b>ἐπισκοπεῖν</b>: looked, to see if etc.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p3" data-page="3" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">23</span><span class="t"><span class="p">ὡς</span> <span class="p">δʼ</span> <span class="p">ἐγένοντο</span> <span class="p">πλησιαίτερον</span> <span class="p">τοῦ</span> <span class="w" data-n="n18">Ἡρακλέους,</span> <span class="p">τὴν</span> <span class="p">μὲν</span> <span class="p">πρόσθεν</span> <span class="p">ῥηθεῖσαν</span> <span class="p">ἰέναι</span> <span class="w" data-n="n19">τὸν</span> <span class="w" data-n="n19">αὐτὸν</span> <span class="w" data-n="n19">τρόπον,</span> <span class="p">τὴν</span> <span class="p">δʼ</span> <span class="p">ἑτέραν</span> <span class="p">φθάσαι</span> <span class="p">βουλομένην</span> <span class="p">προσδραμεῖν</span> <span class="p">τῷ</span> <span class="p">Ἡρακλεῖ</span> <span class="p">καὶ</span> <span class="p">εἰπεῖν·</span> <span class="p">ὁρῶ</span> <span class="p">σε,</span> <span class="p">ὦ</span> <span class="p">Ἡράκλεις,</span> <span class="w" data-n="n20">ἀποροῦντα</span> <span class="p">ποίαν</span> <span class="w" data-n="n21">ὁδὸν</span> <span class="w" data-n="n21">ἐπὶ</span> <span class="w" data-n="n21">τὸν</span> <span class="w" data-n="n21">βίον</span> <span class="w" data-n="n22">τράπῃ.</span> <span class="p">ἐὰν</span> <span class="p">οὖν</span> <span class="p">ἐμὲ</span> <span class="p">φίλην</span> <span class="w" data-n="n23">ποιησάμενος,</span> <span class="p">[ἐπὶ]</span> <span class="p">τὴν</span> <span class="p">ἡδίστην</span> <span class="p">τε</span> <span class="p">καὶ</span> <span class="p">ῥᾴστην</span> <span class="p">ὁδὸν</span> <span class="p">ἄξω</span> <span class="p">σε,</span> <span class="p">καὶ</span> <span class="p">τῶν</span> <span class="p">μὲν</span> <span class="p">τερπνῶν</span> <span class="w" data-n="n24">οὐδενὸς</span> <span class="p">ἄγευστος</span> <span class="p">ἔσει,</span> <span class="p">τῶν</span> <span class="p">δὲ</span> <span class="p">χαλεπῶν</span> <span class="p">ἄπειρος</span> <span class="p">διαβιώσῃ.</span></span></div><div class="ln"><span class="num">24</span><span class="t"><span class="p">πρῶτον</span> <span class="p">μὲν</span> <span class="p">γὰρ</span> <span class="p">οὐ</span> <span class="w" data-n="n25">πολέμων</span> <span class="p">οὐδὲ</span> <span class="p">πραγμάτων</span> <span class="w" data-n="n26">φροντιεῖς,</span> <span class="p">ἀλλὰ</span> <span class="w" data-n="n27">σκοπούμενος</span> <span class="w" data-n="n27">διέσῃ</span> <span class="p">τί</span> <span class="p">ἂν</span> <span class="p">κεχαρισμένον</span> <span class="p">ἢ</span> <span class="w" data-n="n28">σιτίον</span> <span class="p">ἢ</span> <span class="p">ποτὸν</span> <span class="w" data-n="n29">εὕροις,</span> <span class="p">ἢ</span> <span class="p">τί</span> <span class="p">ἂν</span> <span class="p">ἰδὼν</span> <span class="p">ἢ</span> <span class="p">ἀκούσας</span> <span class="p">τερφθείης</span> <span class="p">ἢ</span> <span class="p">τίνων</span> <span class="p">ὀσφραινόμενος</span> <span class="p">ἢ</span> <span class="p">ἁπτόμενος,</span> <span class="p">τίσι</span> <span class="p">δὲ</span> <span class="w" data-n="n30">παιδικοῖς</span> <span class="p">ὁμιλῶν</span> <span class="p">μάλιστʼ</span> <span class="p">ἂν</span> <span class="p">εὐφρανθείης,</span> <span class="p">καὶ</span> <span class="p">πῶς</span> <span class="p">ἂν</span> <span class="p">μαλακώτατα</span> <span class="p">καθεύδοις,</span> <span class="p">καὶ</span> <span class="p">πῶς</span> <span class="p">ἂν</span> <span class="p">ἀπονώτατα</span> <span class="p">τούτων</span> <span class="p">πάντων</span> <span class="p">τυγχάνοις.</span></span></div><div class="ln"><span class="num">25</span><span class="t"><span class="p">ἐὰν</span> <span class="p">δέ</span> <span class="p">ποτε</span> <span class="p">γένηταί</span> <span class="p">τις</span> <span class="p">ὑποψία</span> <span class="w" data-n="n31">σπάνεως</span> <span class="w" data-n="n31">ἀφʼ</span> <span class="w" data-n="n31">ὧν</span> <span class="p">ἔσται</span> <span class="p">ταῦτα,</span> <span class="w" data-n="n32">οὐ</span> <span class="w" data-n="n32">φόβος</span> <span class="p">μή</span> <span class="p">σε</span> <span class="p">ἀγάγω</span> <span class="w" data-n="n33">ἐπὶ</span> <span class="p">τὸ</span> <span class="w" data-n="n34">πονοῦντα</span> <span class="p">καὶ</span> <span class="w" data-n="n34">ταλαιπωροῦντα</span> <span class="p">τῷ</span> <span class="p">σώματι</span> <span class="p">καὶ</span> <span class="p">τῇ</span> <span class="p">ψυχῇ</span> <span class="p">ταῦτα</span> <span class="p">πορίζεσθαι,</span> <span class="p">ἀλλʼ</span> <span class="w" data-n="n35">οἷς</span> <span class="p">ἂν</span> <span class="p">οἱ</span> <span class="p">ἄλλοι</span> <span class="p">ἐργάζωνται,</span> <span class="p">τούτοις</span> <span class="p">σὺ</span> <span class="w" data-n="n36">χρήσῃ,</span> <span class="p">οὐδενὸς</span> <span class="p">ἀπεχόμενος</span> <span class="p">ὅθεν</span> <span class="p">ἂν</span> <span class="p">δυνατὸν</span> <span class="p">ᾖ</span> <span class="p">τι</span> <span class="p">κερδᾶναι.</span> <span class="w" data-n="n37">πανταχόθεν</span> <span class="p">γὰρ</span> <span class="p">ὠφελεῖσθαι</span> <span class="p">τοῖς</span> <span class="p">ἐμοὶ</span> <span class="p">συνοῦσιν</span> <span class="p">ἐξουσίαν</span> <span class="p">ἔγωγε</span> <span class="p">παρέχω.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n18"><span class="snref">23</span><span class="snb"><b>Ἡρακλέους</b>: for the gen. with advs. of place, see on θείου i. 6. 10.</span></div><div class="sn" id="n19"><span class="snref">23</span><span class="snb"><b>τὸν αὐτὸν τρόπον</b>: i.e. without altering her pace.</span></div><div class="sn" id="n20"><span class="snref">23</span><span class="snb"><b>ἀποροῦντα</b>: for the supplementary participle in indirect discourse, see on i. 2. 16.</span></div><div class="sn" id="n21"><span class="snref">23</span><span class="snb"><b>ὁδὸν ἐπὶ τὸν βίον</b>: path in life.</span></div><div class="sn" id="n22"><span class="snref">23</span><span class="snb"><b>τράπῃ</b>: for the mode, cf. τράπηται 21.</span></div><div class="sn" id="n23"><span class="snref">23</span><span class="snb"><b>ποιησάμενος</b>: participle of manner, with ellipsis of τὴν ὁδὸν τράπῃ. Cf. νομίσας i. 2. 42.</span></div><div class="sn" id="n24"><span class="snref">23</span><span class="snb"><b>οὐδενός</b>: for the gen. with verbal adjs., cf. i. 2. 1, 63; 6. 8.</span></div><div class="sn" id="n25"><span class="snref">24</span><span class="snb"><b>πολέμων</b>: for the case, cf. i. 1. 11.</span></div><div class="sn" id="n26"><span class="snref">24</span><span class="snb"><b>φροντιεῖς</b>: for the “Attic” future, see G. 665, 3; H. 425.</span></div><div class="sn" id="n27"><span class="snref">24</span><span class="snb"><b>σκοπούμενος διέσῃ</b>: you shall all the time be considering. For the supplementary participle with verbs of continuing, see G. 1580; H. 981.</span></div><div class="sn" id="n28"><span class="snref">24</span><span class="snb"><b>σιτίον, ποτόν</b>: in appos. with τί.</span></div><div class="sn" id="n29"><span class="snref">24</span><span class="snb"><b>εὕροις</b>: potential opt. in indirect discourse.</span></div><div class="sn" id="n30"><span class="snref">24</span><span class="snb"><b>παιδικοῖς</b>: favorites.</span></div><div class="sn" id="n31"><span class="snref">25</span><span class="snb"><b>σπάνεως ἀφʼ ὧν</b>: equivalent to σπάνεως τούτων, ἀφʼ ὧν.</span></div><div class="sn" id="n32"><span class="snref">25</span><span class="snb"><b>οὐ φόβος (sc. ἐστί)</b>: no ground for anxiety.</span></div><div class="sn" id="n33"><span class="snref">25</span><span class="snb"><b>τό</b>: connect with πορίζεσθαι.</span></div><div class="sn" id="n34"><span class="snref">25</span><span class="snb"><b>πονοῦντα, ταλαιπωροῦντα</b>: agree with the omitted subj. of πορίζεσθαι.</span></div><div class="sn" id="n35"><span class="snref">25</span><span class="snb"><b>οἷς, τούτοις</b>: for ἅ, τούτοις with omitted indef. antec. of the relative. See G. 1030; H. 996 b. For the assimilation, see on ὧν 10.</span></div><div class="sn" id="n36"><span class="snref">25</span><span class="snb"><b>χρήσῃ</b>: “shall enjoy.”</span></div><div class="sn" id="n37"><span class="snref">25</span><span class="snb"><b>πανταχόθεν</b>: the position is emphatic.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p4" data-page="4" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">26</span><span class="t"><span class="p">καὶ</span> <span class="p">ὁ</span> <span class="p">Ἡρακλῆς</span> <span class="p">ἀκούσας</span> <span class="p">ταῦτα,</span> <span class="p">ὦ</span> <span class="p">γύναι,</span> <span class="p">ἔφη,</span> <span class="w" data-n="n38">ὄνομα</span> <span class="w" data-n="n38">δέ</span> <span class="p">σοι</span> <span class="p">τί</span> <span class="p">ἐστιν;</span> <span class="w" data-n="n39">ἡ</span> <span class="w" data-n="n39">δέ,</span> <span class="p">οἱ</span> <span class="p">μὲν</span> <span class="p">ἐμοὶ</span> <span class="p">φίλοι,</span> <span class="p">ἔφη,</span> <span class="p">καλοῦσί</span> <span class="p">με</span> <span class="p">Εὐδαιμονίαν,</span> <span class="p">οἱ</span> <span class="p">δὲ</span> <span class="p">μισοῦντές</span> <span class="p">με</span> <span class="w" data-n="n40">ὑποκοριζόμενοι</span> <span class="p">ὀνομάζουσι</span> <span class="p">Κακίαν.</span></span></div><div class="ln"><span class="num">27</span><span class="t"><span class="p">καὶ</span> <span class="p">ἐν</span> <span class="p">τούτῳ</span> <span class="p">ἡ</span> <span class="p">ἑτέρα</span> <span class="p">γυνὴ</span> <span class="p">προσελθοῦσα</span> <span class="p">εἶπε·</span> <span class="p">καὶ</span> <span class="p">ἐγὼ</span> <span class="p">ἥκω</span> <span class="p">πρὸς</span> <span class="p">σέ,</span> <span class="p">ὦ</span> <span class="p">Ἡράκλεις,</span> <span class="p">εἰδυῖα</span> <span class="p">τοὺς</span> <span class="p">γεννήσαντάς</span> <span class="p">σε</span> <span class="p">καὶ</span> <span class="p">τὴν</span> <span class="p">φύσιν</span> <span class="p">τὴν</span> <span class="p">σὴν</span> <span class="p">ἐν</span> <span class="p">τῇ</span> <span class="p">παιδείᾳ</span> <span class="w" data-n="n41">καταμαθοῦσα,</span> <span class="p">ἐξ</span> <span class="p">ὧν</span> <span class="p">ἐλπίζω,</span> <span class="w" data-n="n42">εἰ</span> <span class="p">τὴν</span> <span class="p">πρὸς</span> <span class="p">ἐμὲ</span> <span class="p">ὁδὸν</span> <span class="p">τράποιο,</span> <span class="p">σφόδρʼ</span> <span class="w" data-n="n43">ἄν</span> <span class="p">σε</span> <span class="p">τῶν</span> <span class="p">καλῶν</span> <span class="p">καὶ</span> <span class="p">σεμνῶν</span> <span class="p">ἀγαθὸν</span> <span class="p">ἐργάτην</span> <span class="p">γενέσθαι</span> <span class="p">καὶ</span> <span class="p">ἐμὲ</span> <span class="p">ἔτι</span> <span class="p">πολὺ</span> <span class="p">ἐντιμοτέραν</span> <span class="p">καὶ</span> <span class="w" data-n="n44">ἐπʼ</span> <span class="w" data-n="n44">ἀγαθοῖς</span> <span class="p">διαπρεπεστέραν</span> <span class="p">φανῆναι.</span> <span class="p">οὐκ</span> <span class="p">ἐξαπατήσω</span> <span class="p">δέ</span> <span class="p">σε</span> <span class="w" data-n="n45">προοιμίοις</span> <span class="w" data-n="n45">ἡδονῆς,</span> <span class="p">ἀλλʼ</span> <span class="p">ᾗπερ</span> <span class="p">οἱ</span> <span class="p">θεοὶ</span> <span class="p">διέθεσαν</span> <span class="p">τὰ</span> <span class="p">ὄντα</span> <span class="p">διηγήσομαι</span> <span class="p">μετʼ</span> <span class="p">ἀληθείας.</span></span></div><div class="ln"><span class="num">28</span><span class="t"><span class="p">τῶν</span> <span class="p">γὰρ</span> <span class="p">ὄντων</span> <span class="w" data-n="n46">ἀγαθῶν</span> <span class="w" data-n="n46">καὶ</span> <span class="w" data-n="n46">καλῶν</span> <span class="p">οὐδὲν</span> <span class="p">ἄνευ</span> <span class="p">πόνου</span> <span class="p">καὶ</span> <span class="p">ἐπιμελείας</span> <span class="p">θεοὶ</span> <span class="p">διδόασιν</span> <span class="p">ἀνθρώποις,</span> <span class="p">ἀλλʼ</span> <span class="p">εἴτε</span> <span class="p">τοὺς</span> <span class="p">θεοὺς</span> <span class="w" data-n="n47">ἵλεως</span> <span class="p">εἶναί</span> <span class="p">σοι</span> <span class="w" data-n="n48">βούλει,</span> <span class="w" data-n="n49">θεραπευτέον</span> <span class="p">τοὺς</span> <span class="p">θεούς,</span> <span class="p">εἴτε</span> <span class="p">ὑπὸ</span> <span class="p">φίλων</span> <span class="p">ἐθέλεις</span> <span class="p">ἀγαπᾶσθαι,</span> <span class="p">τοὺς</span> <span class="p">φίλους</span> <span class="p">εὐεργετητέον,</span> <span class="p">εἴτε</span> <span class="p">ὑπό</span> <span class="p">τινος</span> <span class="p">πόλεως</span> <span class="p">ἐπιθυμεῖς</span> <span class="p">τιμᾶσθαι,</span> <span class="p">τὴν</span> <span class="p">πόλιν</span> <span class="p">ὠφελητέον,</span> <span class="p">εἴτε</span> <span class="p">ὑπὸ</span> <span class="p">τῆς</span> <span class="p">Ἑλλάδος</span> <span class="p">πάσης</span> <span class="p">ἀξιοῖς</span> <span class="p">ἐπʼ</span> <span class="p">ἀρετῇ</span> <span class="p">θαυμάζεσθαι,</span> <span class="p">τὴν</span> <span class="p">Ἑλλάδα</span> <span class="p">πειρατέον</span> <span class="p">εὖ</span> <span class="p">ποιεῖν,</span> <span class="p">εἴτε</span> <span class="p">γῆν</span> <span class="p">βούλει</span> <span class="p">σοι</span> <span class="p">καρποὺς</span> <span class="p">ἀφθόνους</span> <span class="p">φέρειν,</span> <span class="w" data-n="n50">τὴν</span> <span class="p">γῆν</span> <span class="p">θεραπευτέον,</span> <span class="p">εἴτε</span> <span class="p">ἀπὸ</span> <span class="p">βοσκημάτων</span> <span class="p">οἴει</span> <span class="p">δεῖν</span> <span class="p">πλουτίζεσθαι,</span> <span class="p">τῶν</span> <span class="p">βοσκημάτων</span> <span class="p">ἐπιμελητέον,</span> <span class="p">εἴτε</span> <span class="p">διὰ</span> <span class="p">πολέμου</span> <span class="p">ὁρμᾷς</span> <span class="p">αὔξεσθαι</span> <span class="p">καὶ</span> <span class="p">βούλει</span> <span class="p">δύνασθαι</span> <span class="p">τούς</span> <span class="p">τε</span> <span class="p">φίλους</span> <span class="p">ἐλευθεροῦν</span> <span class="p">καὶ</span> <span class="p">τοὺς</span> <span class="p">ἐχθροὺς</span> <span class="p">χειροῦσθαι,</span> <span class="p">τὰς</span> <span class="p">πολεμικὰς</span> <span class="p">τέχνας</span> <span class="w" data-n="n51">αὐτάς</span> <span class="w" data-n="n51">τε</span> <span class="p">παρὰ</span> <span class="p">τῶν</span> <span class="p">ἐπισταμένων</span> <span class="p">μαθητέον</span> <span class="p">καὶ</span> <span class="p">ὅπως</span> <span class="p">αὐταῖς</span> <span class="p">δεῖ</span> <span class="p">χρῆσθαι</span> <span class="p">ἀσκητέον·</span> <span class="w" data-n="n52">εἰ</span> <span class="w" data-n="n52">δὲ</span> <span class="p">καὶ</span> <span class="p">τῷ</span> <span class="p">σώματι</span> <span class="p">βούλει</span> <span class="p">δυνατὸς</span> <span class="p">εἶναι,</span> <span class="w" data-n="n53">τῇ</span> <span class="w" data-n="n53">γνώμῃ</span> <span class="w" data-n="n53">ὑπηρετεῖν</span> <span class="p">ἐθιστέον</span> <span class="p">τὸ</span> <span class="p">σῶμα</span> <span class="p">καὶ</span> <span class="p">γυμναστέον</span> <span class="p">σὺν</span> <span class="w" data-n="n54">πόνοις</span> <span class="p">καὶ</span> <span class="w" data-n="n54">ἱδρῶτι.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n38"><span class="snref">26</span><span class="snb"><b>ὄνομα δέ</b>: for δέ, see on i. 3. 13.</span></div><div class="sn" id="n39"><span class="snref">26</span><span class="snb"><b>ἡ δέ</b>: for the pronominal art., see on i. 2. 33.</span></div><div class="sn" id="n40"><span class="snref">26</span><span class="snb"><b>ὑποκοριζόμενοι</b>: nicknaming. The word properly means “to talk baby talk,” from κόρος, “child,”—hence, “to give pet names,” and so, in a bad sense, “to nickname.”</span></div><div class="sn" id="n41"><span class="snref">27</span><span class="snb"><b>καταμαθοῦσα</b>: “gauged.”</span></div><div class="sn" id="n42"><span class="snref">27</span><span class="snb"><b>εἰ τράποιο</b>: less confident than the ἐὰν [τραπῇ] of Κακία in 23.</span></div><div class="sn" id="n43"><span class="snref">27</span><span class="snb"><b>ἂν γενέσθαι</b>: see on ἂν κινηθῆναι i. 1. 14.</span></div><div class="sn" id="n44"><span class="snref">27</span><span class="snb"><b>ἐπʼ ἀγαθοῖς</b>: for good actions, i.e. those which Hercules would perform under her guidance; “lit with the luster shed by valorous deeds” (Dakyns).</span></div><div class="sn" id="n45"><span class="snref">27</span><span class="snb"><b>προοιμίοις ἡδονῆς</b>: promises of pleasure, like those in the speech of Κακία.</span></div><div class="sn" id="n46"><span class="snref">28</span><span class="snb"><b>ἀγαθῶν καὶ καλῶν</b>: const. as preds. with ὄντων.</span></div><div class="sn" id="n47"><span class="snref">28</span><span class="snb"><b>ἵλεως</b>: see on i. 1. 9 fin.</span></div><div class="sn" id="n48"><span class="snref">28</span><span class="snb"><b>βούλει, ἐθέλεις, ἐπιθυμεῖς</b>: prob. no difference in meaning is intended.</span></div><div class="sn" id="n49"><span class="snref">28</span><span class="snb"><b>θεραπευτέον</b>: see on i. 2. 34.</span></div><div class="sn" id="n50"><span class="snref">28</span><span class="snb">Note the double meaning of θεραπεύω with θεούς and γῆν, like the Lat. colere.</span></div><div class="sn" id="n51"><span class="snref">28</span><span class="snb"><b>αὐτάς τε</b>: the τέ is added, because the writer had in mind μαθητέον for both clauses, with some such obj. in the second as τὴν χρῆσιν αὐτῶν, instead of which, by a slight change of construction we have ὅπως αὐταῖς δεῖ χρῆσθαι ἀσκητέον. The whole idea is sufficiently rendered by our “military science and tactics.”</span></div><div class="sn" id="n52"><span class="snref">28</span><span class="snb"><b>εἰ δέ</b>: after the sevenfold repetition of εἴτε, the emphatic concluding sent. is introduced with εἰ δέ. Cf. the Lat. si vero after sive.</span></div><div class="sn" id="n53"><span class="snref">28</span><span class="snb"><b>τῇ γνώμῃ ὑπηρετεῖν</b>: for when the body obeys the reason, it will do nothing which will interfere with its own best development. Cicero, in his version of this passage (exercendum corpus et ita afficiendum est, ut oboedire consilio rationique possit De Off. i. 23. 79), seems to have connected τῇ γνώμῃ ὑπηρετεῖν with δυνατός, rather than with what follows.</span></div><div class="sn" id="n54"><span class="snref">28</span><span class="snb"><b>πόνοις, ἱδρῶτι</b>: dats. of accompaniment. Cf. “in the sweat of thy brow shalt thou eat bread” Gen. iii. 19.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p5" data-page="5" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">29</span><span class="t"><span class="p">καὶ</span> <span class="p">ἡ</span> <span class="p">Κακία</span> <span class="p">ὑπολαβοῦσα</span> <span class="p">εἶπεν,</span> <span class="p">ὥς</span> <span class="p">φησι</span> <span class="p">Πρόδικος·</span> <span class="p">ἐννοεῖς,</span> <span class="p">ὦ</span> <span class="p">Ἡράκλεις,</span> <span class="p">ὡς</span> <span class="p">χαλεπὴν</span> <span class="p">καὶ</span> <span class="p">μακρὰν</span> <span class="p">ὁδὸν</span> <span class="p">ἐπὶ</span> <span class="p">τὰς</span> <span class="w" data-n="n56">εὐφροσύνας</span> <span class="w" data-n="n55">ἡ</span> <span class="p">γυνή</span> <span class="p">σοι</span> <span class="p">αὕτη</span> <span class="p">διηγεῖται;</span> <span class="p">ἐγὼ</span> <span class="p">δὲ</span> <span class="p">ῥᾳδίαν</span> <span class="p">καὶ</span> <span class="w" data-n="n57">βραχεῖαν</span> <span class="p">ὁδὸν</span> <span class="p">ἐπὶ</span> <span class="p">τὴν</span> <span class="p">εὐδαιμονίαν</span> <span class="p">ἄξω</span> <span class="p">σε.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n56"><span class="snref">29</span><span class="snb"><b>εὐφροσύνας</b>: pleasures, in strong contrast to εὐδαιμονίαν. Observe the elaborate antitheses in the two clauses, and note that Vice usurps the nobler word happiness, conceding to Virtue only pleasures as the reward of toil and self-denial.</span></div><div class="sn" id="n55"><span class="snref">29</span><span class="snb"><b>ἡ γυνὴ αὕτη</b>: that woman there. So the Lat. ista femina.</span></div><div class="sn" id="n57"><span class="snref">29</span><span class="snb"><b>ὁδόν (after βραχεῖαν)</b>: see on 21.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p6" data-page="6" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">30</span><span class="t"><span class="p">καὶ</span> <span class="w" data-n="n58">ἡ</span> <span class="w" data-n="n58">Ἀρετὴ</span> <span class="p">εἶπεν·</span> <span class="w" data-n="n59">ὦ</span> <span class="w" data-n="n59">τλῆμον,</span> <span class="w" data-n="n60">τί</span> <span class="w" data-n="n60">δὲ</span> <span class="p">σὺ</span> <span class="p">ἀγαθὸν</span> <span class="p">ἔχεις;</span> <span class="p">ἢ</span> <span class="p">τί</span> <span class="p">ἡδὺ</span> <span class="p">οἶσθα</span> <span class="p">μηδὲν</span> <span class="p">τούτων</span> <span class="p">ἕνεκα</span> <span class="p">πράττειν</span> <span class="p">ἐθέλουσα;</span> <span class="w" data-n="n61">ἥτις</span> <span class="w" data-n="n62">οὐδὲ</span> <span class="p">τὴν</span> <span class="p">τῶν</span> <span class="p">ἡδέων</span> <span class="p">ἐπιθυμίαν</span> <span class="p">ἀναμένεις,</span> <span class="p">ἀλλὰ</span> <span class="p">πρὶν</span> <span class="p">ἐπιθυμῆσαι</span> <span class="p">πάντων</span> <span class="p">ἐμπίμπλασαι,</span> <span class="p">πρὶν</span> <span class="p">μὲν</span> <span class="w" data-n="n63">πεινῆν</span> <span class="p">ἐσθίουσα,</span> <span class="p">πρὶν</span> <span class="p">δὲ</span> <span class="w" data-n="n63">διψῆν</span> <span class="p">πίνουσα</span> <span class="p">καί,</span> <span class="p">ἵνα</span> <span class="p">μὲν</span> <span class="p">ἡδέως</span> <span class="p">φάγῃς,</span> <span class="p">ὀψοποιοὺς</span> <span class="w" data-n="n64">μηχανωμένη,</span> <span class="p">ἵνα</span> <span class="p">δὲ</span> <span class="p">ἡδέως</span> <span class="p">πίῃς,</span> <span class="p">οἴνους</span> <span class="p">τε</span> <span class="p">πολυτελεῖς</span> <span class="p">παρασκευάζῃ</span> <span class="p">καὶ</span> <span class="p">τοῦ</span> <span class="p">θέρους</span> <span class="w" data-n="n65">χιόνα</span> <span class="p">περιθέουσα</span> <span class="p">ζητεῖς·</span> <span class="p">ἵνα</span> <span class="p">δὲ</span> <span class="p">καθυπνώσῃς</span> <span class="p">ἡδέως,</span> <span class="p">οὐ</span> <span class="p">μόνον</span> <span class="p">τὰς</span> <span class="w" data-n="n66">στρωμνὰς</span> <span class="w" data-n="n67">μαλακάς,</span> <span class="p">ἀλλὰ</span> <span class="p">καὶ</span> <span class="w" data-n="n68">[τὰς</span> <span class="w" data-n="n68">κλίνας</span> <span class="w" data-n="n68">καὶ]</span> <span class="p">τὰ</span> <span class="w" data-n="n69">ὑπόβαθρα</span> <span class="p">ταῖς</span> <span class="p">κλίναις</span> <span class="p">παρασκευάζῃ·</span> <span class="p">οὐ</span> <span class="p">γὰρ</span> <span class="p">διὰ</span> <span class="p">τὸ</span> <span class="p">πονεῖν,</span> <span class="p">ἀλλὰ</span> <span class="p">διὰ</span> <span class="p">τὸ</span> <span class="p">μηδὲν</span> <span class="p">ἔχειν</span> <span class="p">ὅ</span> <span class="p">τι</span> <span class="w" data-n="n70">ποιῇς</span> <span class="p">ὕπνου</span> <span class="p">ἐπιθυμεῖς·</span> <span class="p">τὰ</span> <span class="p">δʼ</span> <span class="p">ἀφροδίσια</span> <span class="p">πρὸ</span> <span class="p">τοῦ</span> <span class="p">δεῖσθαι</span> <span class="p">ἀναγκάζεις,</span> <span class="p">πάντα</span> <span class="p">μηχανωμένη</span> <span class="p">καὶ</span> <span class="w" data-n="n71">γυναιξὶ</span> <span class="p">τοῖς</span> <span class="p">ἀνδράσι</span> <span class="p">χρωμένη·</span> <span class="p">οὕτω</span> <span class="p">γὰρ</span> <span class="p">παιδεύεις</span> <span class="p">τοὺς</span> <span class="p">σεαυτῆς</span> <span class="p">φίλους,</span> <span class="p">τῆς</span> <span class="p">μὲν</span> <span class="p">νυκτὸς</span> <span class="w" data-n="n72">ὑβρίζουσα,</span> <span class="p">τῆς</span> <span class="p">δʼ</span> <span class="p">ἡμέρας</span> <span class="p">τὸ</span> <span class="p">χρησιμώτατον</span> <span class="p">κατακοιμίζουσα.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n58"><span class="snref">30</span><span class="snb"><b>ἡ Ἀρετή</b>: that Virtue has not been previously mentioned by name is a refinement of the allegory, which has left it to the hearer or reader to identify her by her description at entrance, and by her words.</span></div><div class="sn" id="n59"><span class="snref">30</span><span class="snb"><b>ὦ τλῆμον</b>: wretched being, uttered with righteous indignation.</span></div><div class="sn" id="n60"><span class="snref">30</span><span class="snb"><b>τί δέ</b>: see on ὄνομα δέ 26.</span></div><div class="sn" id="n61"><span class="snref">30</span><span class="snb"><b>ἥτις</b>: you who. See H. 699 a.</span></div><div class="sn" id="n62"><span class="snref">30</span><span class="snb"><b>οὐδὲ ἀναμένεις</b>: cf. Sym. iv. 41. “Not only will you not do anything to secure true enjoyment, but you will not wait for the desire (hunger, thirst, etc.) of enjoyment to come of itself.”</span></div><div class="sn" id="n63"><span class="snref">30</span><span class="snb"><b>πεινῆν, διψῆν</b>: for the special form of contraction, see G. 496; H. 412.</span></div><div class="sn" id="n64"><span class="snref">30</span><span class="snb"><b>μηχανωμένη, παρασκευάζῃ</b>: note the change of construction. The retention of the participle is prob. due to the influence of the two preceding participles, the finite const. being afterward resumed.</span></div><div class="sn" id="n65"><span class="snref">30</span><span class="snb"><b>χιόνα</b>: the use of snow to cool wine, sherbet, etc. is common in southern Europe. For the thought, cf. i. 6. 5.</span></div><div class="sn" id="n66"><span class="snref">30</span><span class="snb"><b>στρωμνάς</b>: beds, mattresses.</span></div><div class="sn" id="n67"><span class="snref">30</span><span class="snb"><b>μαλακάς</b>: pred. adj., to be connected with παρασκευάζῃ. G. 971, 972; H. 618.</span></div><div class="sn" id="n68"><span class="snref">30</span><span class="snb"><b>[τὰς κλίνας καί]</b>: prob. an interpolation, as the possession of couches could not be a subject for reproach.</span></div><div class="sn" id="n69"><span class="snref">30</span><span class="snb"><b>ὑπόβαθρα</b>: rockers. Cf. οὐ γὰρ ἐκ χρυσοῦ καὶ ἐλέφαντος κατεσκευασμέναι κλῖναι καὶ πορφυροῖ τάπητες οὔτε ὑπόβαθρα καὶ παστάδες (colonnades) ὕπνους ποιοῦσιν, ἀλλὰ ἔργα καὶ νόμιμοι πόνοι καὶ τὸ τῆς φύσεως αὐτῆς ἀναγκαῖον Teles apud Stobaeum Flor. 93. 91.</span></div><div class="sn" id="n70"><span class="snref">30</span><span class="snb"><b>ποιῇς</b>: see on τράπηται 21.</span></div><div class="sn" id="n71"><span class="snref">30</span><span class="snb"><b>γυναιξί</b>: see on δούλοις 12.</span></div><div class="sn" id="n72"><span class="snref">30</span><span class="snb"><b>ὑβρίζουσα, κατακοιμίζουσα</b>: the participles expand and explain the preceding οὕτω. Cf. ἐμβολὴν ὧδε ποιοῦνται, ἅμα μὲν λαθεῖν πειρώμενοι, ἅμα δὲ φθάσαι An. iv. 1. 4.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p7" data-page="7" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">31</span><span class="t"><span class="p">ἀθάνατος</span> <span class="p">δὲ</span> <span class="p">οὖσα</span> <span class="w" data-n="n73">ἐκ</span> <span class="w" data-n="n73">θεῶν</span> <span class="p">μὲν</span> <span class="p">ἀπέρριψαι,</span> <span class="p">ὑπὸ</span> <span class="p">δὲ</span> <span class="p">ἀνθρώπων</span> <span class="p">ἀγαθῶν</span> <span class="p">ἀτιμάζῃ·</span> <span class="p">τοῦ</span> <span class="p">δὲ</span> <span class="p">πάντων</span> <span class="p">ἡδίστου</span> <span class="p">ἀκούσματος,</span> <span class="w" data-n="n74">ἐπαίνου</span> <span class="w" data-n="n74">ἑαυτῆς,</span> <span class="p">ἀνήκοος</span> <span class="p">εἶ</span> <span class="p">καὶ</span> <span class="p">τοῦ</span> <span class="p">πάντων</span> <span class="p">ἡδίστου</span> <span class="p">θεάματος</span> <span class="p">ἀθέατος·</span> <span class="p">οὐδὲν</span> <span class="p">γὰρ</span> <span class="p">πώποτε</span> <span class="p">σεαυτῆς</span> <span class="p">ἔργον</span> <span class="p">καλὸν</span> <span class="p">τεθέασαι.</span> <span class="p">τίς</span> <span class="p">δʼ</span> <span class="p">ἄν</span> <span class="p">σοι</span> <span class="p">λεγούσῃ</span> <span class="p">τι</span> <span class="p">πιστεύσειε;</span> <span class="p">τίς</span> <span class="p">δʼ</span> <span class="p">ἂν</span> <span class="p">δεομένῃ</span> <span class="p">τινὸς</span> <span class="p">ἐπαρκέσειεν;</span> <span class="p">ἢ</span> <span class="p">τίς</span> <span class="p">ἂν</span> <span class="w" data-n="n75">εὖ</span> <span class="w" data-n="n75">φρονῶν</span> <span class="p">τοῦ</span> <span class="p">σοῦ</span> <span class="w" data-n="n76">θιάσου</span> <span class="p">τολμήσειεν</span> <span class="p">εἶναι;</span> <span class="w" data-n="n77">οἱ</span> <span class="w" data-n="n77">νέοι</span> <span class="p">μὲν</span> <span class="p">ὄντες</span> <span class="p">τοῖς</span> <span class="p">σώμασιν</span> <span class="p">ἀδύνατοί</span> <span class="p">εἰσι,</span> <span class="p">πρεσβύτεροι</span> <span class="p">δὲ</span> <span class="p">γενόμενοι</span> <span class="p">ταῖς</span> <span class="p">ψυχαῖς</span> <span class="p">ἀνόητοι,</span> <span class="p">ἀπόνως</span> <span class="p">μὲν</span> <span class="w" data-n="n78">λιπαροὶ</span> <span class="p">διὰ</span> <span class="p">νεότητος</span> <span class="w" data-n="n78">τρεφόμενοι,</span> <span class="p">ἐπιπόνως</span> <span class="p">δὲ</span> <span class="p">αὐχμηροὶ</span> <span class="p">διὰ</span> <span class="p">γήρως</span> <span class="p">περῶντες,</span> <span class="p">τοῖς</span> <span class="p">μὲν</span> <span class="p">πεπραγμένοις</span> <span class="p">αἰσχυνόμενοι,</span> <span class="p">τοῖς</span> <span class="p">δὲ</span> <span class="p">πραττομένοις</span> <span class="p">βαρυνόμενοι,</span> <span class="p">τὰ</span> <span class="p">μὲν</span> <span class="p">ἡδέα</span> <span class="p">ἐν</span> <span class="p">τῇ</span> <span class="p">νεότητι</span> <span class="p">διαδραμόντες,</span> <span class="p">τὰ</span> <span class="p">δὲ</span> <span class="p">χαλεπὰ</span> <span class="p">εἰς</span> <span class="p">τὸ</span> <span class="p">γῆρας</span> <span class="w" data-n="n79">ἀποθέμενοι.</span></span></div><div class="ln"><span class="num">32</span><span class="t"><span class="p">ἐγὼ</span> <span class="p">δὲ</span> <span class="w" data-n="n80">σύνειμι</span> <span class="p">μὲν</span> <span class="p">θεοῖς,</span> <span class="p">σύνειμι</span> <span class="p">δὲ</span> <span class="p">ἀνθρώποις</span> <span class="p">τοῖς</span> <span class="p">ἀγαθοῖς·</span> <span class="p">ἔργον</span> <span class="p">δὲ</span> <span class="w" data-n="n81">καλὸν</span> <span class="p">οὔτε</span> <span class="p">θεῖον</span> <span class="p">οὔτʼ</span> <span class="p">ἀνθρώπειον</span> <span class="p">χωρὶς</span> <span class="p">ἐμοῦ</span> <span class="p">γίγνεται.</span> <span class="p">τιμῶμαι</span> <span class="p">δὲ</span> <span class="p">μάλιστα</span> <span class="p">πάντων</span> <span class="p">καὶ</span> <span class="p">παρὰ</span> <span class="p">θεοῖς</span> <span class="p">καὶ</span> <span class="p">παρὰ</span> <span class="p">ἀνθρώποις</span> <span class="w" data-n="n82">οἷς</span> <span class="p">προσήκει,</span> <span class="p">ἀγαπητὴ</span> <span class="p">μὲν</span> <span class="w" data-n="n83">συνεργὸς</span> <span class="p">τεχνίταις,</span> <span class="p">πιστὴ</span> <span class="p">δὲ</span> <span class="p">φύλαξ</span> <span class="p">οἴκων</span> <span class="p">δεσπόταις,</span> <span class="p">εὐμενὴς</span> <span class="p">δὲ</span> <span class="p">παραστάτις</span> <span class="p">οἰκέταις,</span> <span class="p">ἀγαθὴ</span> <span class="p">δὲ</span> <span class="w" data-n="n84">συλλήπτρια</span> <span class="p">τῶν</span> <span class="p">ἐν</span> <span class="p">εἰρήνῃ</span> <span class="p">πόνων,</span> <span class="p">βεβαία</span> <span class="p">δὲ</span> <span class="p">τῶν</span> <span class="p">ἐν</span> <span class="p">πολέμῳ</span> <span class="p">σύμμαχος</span> <span class="p">ἔργων,</span> <span class="p">ἀρίστη</span> <span class="p">δὲ</span> <span class="p">φιλίας</span> <span class="w" data-n="n85">κοινωνός.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n73"><span class="snref">31</span><span class="snb"><b>ἐκ θεῶν</b>: from the company of gods.</span></div><div class="sn" id="n74"><span class="snref">31</span><span class="snb"><b>ἐπαίνου ἑαυτῆς</b>: praise of yourself. For the use of the third pers. refl. instead of the second, see G. 995; H. 686 a. For the thought, cf. Themistoclem dixisse aiunt, cum ex eo quaereretur quod acroama aut cuius vocem libentissime audiret: Eius, a quo sua virtus optime praedicaretur Cic. pro Arch. 9. 32.</span></div><div class="sn" id="n75"><span class="snref">31</span><span class="snb"><b>εὖ φρονῶν</b>: in his senses.</span></div><div class="sn" id="n76"><span class="snref">31</span><span class="snb"><b>θιάσου</b>: properly an assemblage of worshipers; here scornfully applied to the followers of Κακία.</span></div><div class="sn" id="n77"><span class="snref">31</span><span class="snb"><b>οἱ νέοι</b>: as if preceded by θιασωτῶν, instead of θιάσου, a const. κατὰ σύνεσιν. So αἱ πόλεις, παύσοντες in ii. 2. 3.</span></div><div class="sn" id="n78"><span class="snref">31</span><span class="snb"><b>λιπαροὶ τρεφόμενοι</b>: for the pred. adj. used in adverbial sense, see H. 619.</span></div><div class="sn" id="n79"><span class="snref">31</span><span class="snb"><b>ἀποθέμενοι</b>: laying up. Cf. with this description Shakspeare’s Seven Ages of Man in As You Like It, and the imagery of Ecclesiastes xii.</span></div><div class="sn" id="n80"><span class="snref">32</span><span class="snb"><b>σύνειμι μέν, σύνειμι δέ</b>: “anaphora,” as in i. 1. 2, 5.</span></div><div class="sn" id="n81"><span class="snref">32</span><span class="snb"><b>καλὸν οὔτε . . . οὔτε . . . γίγνεται</b>: acc. to Greek usage, we should expect an οὐδέν before καλόν.</span></div><div class="sn" id="n82"><span class="snref">32</span><span class="snb"><b>οἷς</b>: for παρʼ οἷς. So αἷς σύνει for ἐν αἷς σύνει iii. 7. 3. Κακία receives indeed honor, but only from those παρʼ οἷς τιμᾶσθαι οὐ προσήκει.</span></div><div class="sn" id="n83"><span class="snref">32</span><span class="snb"><b>συνεργός</b>: sc. οὖσα.</span></div><div class="sn" id="n84"><span class="snref">32</span><span class="snb"><b>συλλήπτρια</b>: an assistant.</span></div><div class="sn" id="n85"><span class="snref">32</span><span class="snb"><b>κοινωνός</b>: a sharer.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article>
+<article class="pg" id="p8" data-page="8" hidden>
+  <div class="pgbody">
+    <div class="txt"><div class="lines"><div class="ln"><span class="num">33</span><span class="t"><span class="p">ἔστι</span> <span class="p">δὲ</span> <span class="p">τοῖς</span> <span class="p">μὲν</span> <span class="p">ἐμοῖς</span> <span class="p">φίλοις</span> <span class="p">ἡδεῖα</span> <span class="p">μὲν</span> <span class="p">καὶ</span> <span class="w" data-n="n86">ἀπράγμων</span> <span class="p">σίτων</span> <span class="p">καὶ</span> <span class="p">ποτῶν</span> <span class="p">ἀπόλαυσις·</span> <span class="w" data-n="n87">ἀνέχονται</span> <span class="p">γὰρ</span> <span class="p">ἕως</span> <span class="p">ἂν</span> <span class="p">ἐπιθυμήσωσιν</span> <span class="p">αὐτῶν·</span> <span class="p">ὕπνος</span> <span class="p">δʼ</span> <span class="p">αὐτοῖς</span> <span class="p">πάρεστιν</span> <span class="p">ἡδίων</span> <span class="p">ἢ</span> <span class="p">τοῖς</span> <span class="p">ἀμόχθοις,</span> <span class="p">καὶ</span> <span class="p">οὔτε</span> <span class="p">ἀπολείποντες</span> <span class="p">αὐτὸν</span> <span class="p">ἄχθονται</span> <span class="p">οὔτε</span> <span class="p">διὰ</span> <span class="p">τοῦτον</span> <span class="p">μεθιᾶσι</span> <span class="p">τὰ</span> <span class="p">δέοντα</span> <span class="p">πράττειν.</span> <span class="p">καὶ</span> <span class="p">οἱ</span> <span class="p">μὲν</span> <span class="p">νέοι</span> <span class="p">τοῖς</span> <span class="p">τῶν</span> <span class="p">πρεσβυτέρων</span> <span class="p">ἐπαίνοις</span> <span class="p">χαίρουσιν,</span> <span class="p">οἱ</span> <span class="p">δὲ</span> <span class="p">γεραίτεροι</span> <span class="p">ταῖς</span> <span class="p">τῶν</span> <span class="p">νέων</span> <span class="p">τιμαῖς</span> <span class="p">ἀγάλλονται·</span> <span class="p">καὶ</span> <span class="p">ἡδέως</span> <span class="p">μὲν</span> <span class="p">τῶν</span> <span class="p">παλαιῶν</span> <span class="p">πράξεων</span> <span class="p">μέμνηνται,</span> <span class="w" data-n="n88">εὖ</span> <span class="p">δὲ</span> <span class="p">τὰς</span> <span class="p">παρούσας</span> <span class="p">ἥδονται</span> <span class="p">πράττοντες,</span> <span class="p">διʼ</span> <span class="p">ἐμὲ</span> <span class="p">φίλοι</span> <span class="p">μὲν</span> <span class="p">θεοῖς</span> <span class="p">ὄντες,</span> <span class="p">ἀγαπητοὶ</span> <span class="p">δὲ</span> <span class="p">φίλοις,</span> <span class="p">τίμιοι</span> <span class="p">δὲ</span> <span class="p">πατρίσιν·</span> <span class="w" data-n="n89">ὅταν</span> <span class="p">δʼ</span> <span class="p">ἔλθῃ</span> <span class="p">τὸ</span> <span class="p">πεπρωμένον</span> <span class="p">τέλος,</span> <span class="p">οὐ</span> <span class="p">μετὰ</span> <span class="p">λήθης</span> <span class="p">ἄτιμοι</span> <span class="p">κεῖνται,</span> <span class="p">ἀλλὰ</span> <span class="p">μετὰ</span> <span class="p">μνήμης</span> <span class="p">τὸν</span> <span class="p">ἀεὶ</span> <span class="p">χρόνον</span> <span class="w" data-n="n90">ὑμνούμενοι</span> <span class="w" data-n="n90">θάλλουσι.</span> <span class="w" data-n="n91">τοιαῦτά</span> <span class="w" data-n="n91">σοι,</span> <span class="p">ὦ</span> <span class="p">παῖ</span> <span class="p">τοκέων</span> <span class="p">ἀγαθῶν</span> <span class="p">Ἡράκλεις,</span> <span class="p">ἔξεστι</span> <span class="p">διαπονησαμένῳ</span> <span class="p">τὴν</span> <span class="p">μακαριστοτάτην</span> <span class="p">εὐδαιμονίαν</span> <span class="p">κεκτῆσθαι.</span></span></div><div class="ln"><span class="num">34</span><span class="t"><span class="p">οὕτω</span> <span class="p">πως</span> <span class="w" data-n="n92">διώκει</span> <span class="p">Πρόδικος</span> <span class="w" data-n="n93">τὴν</span> <span class="w" data-n="n93">ὑπʼ</span> <span class="w" data-n="n93">Ἀρετῆς</span> <span class="p">Ἡρακλέους</span> <span class="w" data-n="n93">παίδευσιν·</span> <span class="p">ἐκόσμησε</span> <span class="p">μέντοι</span> <span class="p">τὰς</span> <span class="w" data-n="n94">γνώμας</span> <span class="p">ἔτι</span> <span class="p">μεγαλειοτέροις</span> <span class="p">ῥήμασιν</span> <span class="p">ἢ</span> <span class="p">ἐγὼ</span> <span class="p">νῦν.</span> <span class="p">σοὶ</span> <span class="p">δʼ</span> <span class="p">οὖν</span> <span class="p">ἄξιον,</span> <span class="p">ὦ</span> <span class="p">Ἀρίστιππε,</span> <span class="p">τούτων</span> <span class="w" data-n="n95">ἐνθυμουμένῳ</span> <span class="w" data-n="n96">πειρᾶσθαί</span> <span class="p">τι</span> <span class="p">καὶ</span> <span class="p">τῶν</span> <span class="p">εἰς</span> <span class="p">τὸν</span> <span class="p">μέλλοντα</span> <span class="p">χρόνον</span> <span class="p">τοῦ</span> <span class="p">βίου</span> <span class="p">φροντίζειν.</span></span></div></div></div>
+    <aside class="notes" data-alpheios-ignore="all"><h3>Commentary</h3><div class="sn" id="n86"><span class="snref">33</span><span class="snb"><b>ἀπράγμων</b>: untroubled, opposed to περιθέουσα in 30.</span></div><div class="sn" id="n87"><span class="snref">33</span><span class="snb"><b>ἀνέχονται</b>: they hold out.</span></div><div class="sn" id="n88"><span class="snref">33</span><span class="snb"><b>εὖ πράττοντες</b>: succeeding in.</span></div><div class="sn" id="n89"><span class="snref">33</span><span class="snb"><b>ὅταν δʼ ἂν ἔλθῃ τὸ πεπρωμένον τέλος κτλ.</b>: cf. the concluding lines of Bryant’s Thanatopsis.</span></div><div class="sn" id="n90"><span class="snref">33</span><span class="snb"><b>ὑμνούμενοι θάλλουσι</b>: “they are immortalized in song.” Cf. Harmodius in ore et Aristogito, Lacedaemonius Leonidas, Thebanus Epaminondas vigent Cic. Tusc. Disp. i. 49. 110.</span></div><div class="sn" id="n91"><span class="snref">33</span><span class="snb"><b>τοιαῦτά σοι</b>: for the “asyndeton,” see on i. 1. 9.</span></div><div class="sn" id="n92"><span class="snref">34</span><span class="snb"><b>διώκει</b>: unusual in this sense, which is a common one in English. Cf. the Lat. persequi.</span></div><div class="sn" id="n93"><span class="snref">34</span><span class="snb"><b>τὴν ὑπʼ Ἀρετῆς παίδευσιν</b>: for ὑπό and the gen. with a verbal noun, see Kr. Spr. 68. 43. 2. Cf. ἥδεσθαι τῇ ὑπὸ πάντων τιμῇ Cyr. iii. 3. 2.</span></div><div class="sn" id="n94"><span class="snref">34</span><span class="snb"><b>γνώμας</b>: thoughts.</span></div><div class="sn" id="n95"><span class="snref">34</span><span class="snb"><b>ἐνθυμουμένῳ</b>: giving heed.</span></div><div class="sn" id="n96"><span class="snref">34</span><span class="snb"><b>πειρᾶσθαί τι . . . φροντίζειν</b>: to strive to pay some attention to those things also (καί) which belong to the later portion of your life.</span></div></aside>
+    <aside class="voc" data-alpheios-ignore="all"></aside>
+  </div>
+</article></div>
+  </div>
+</main>
+
+<button class="btn" id="unfocus" data-alpheios-ignore="all">⤢ Show bar</button>
+<div id="pop" data-alpheios-ignore="all"></div>
+
+<dialog id="allnotes" data-alpheios-ignore="all">
+  <button class="dlg-x" id="allX" aria-label="Close" title="Close">×</button>
+  <h3>Notes on this page</h3>
+  <div id="allnotesBody"></div>
+  <button class="btn close" id="allClose">Close</button>
+</dialog>
+
+<nav class="pager" data-alpheios-ignore="all">
+  <button class="btn" id="prev">←</button>
+  <select id="jump"><option value="1">1 · καὶ Πρόδικος δὲ ὁ…</option><option value="2">2 · καὶ φανῆναι αὐτῷ δύο…</option><option value="3">3 · ὡς δʼ ἐγένοντο πλησιαίτερον…</option><option value="4">4 · καὶ ὁ Ἡρακλῆς ἀκούσας…</option><option value="5">5 · καὶ ἡ Κακία ὑπολαβοῦσα…</option><option value="6">6 · καὶ ἡ Ἀρετὴ εἶπεν·…</option><option value="7">7 · ἀθάνατος δὲ οὖσα ἐκ…</option><option value="8">8 · ἔστι δὲ τοῖς μὲν…</option></select>
+  <span class="of"><span id="cur">1</span> / 8</span>
+  <label class="span" title="Pages at once (+ / - to change)">
+    <span>pages</span>
+    <select id="span"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>10</option></select>
+  </label>
+  <button class="btn" id="next">→</button>
+</nav>
+
+
+
+<dialog id="info" data-alpheios-ignore="all">
+  <button class="dlg-x" id="infoX" aria-label="Close" title="Close">×</button>
+  <h3>About this edition</h3>
+  <dl>
+    <dt>Text</dt><dd>Xenophon, Memorabilia 2.1.21–34: The Choice of Heracles</dd>
+    <dt>Commentary</dt><dd>Josiah Renick Smith (1903)</dd>
+    
+    <dt>Size</dt><dd>8 pages · 14 lines · 96 notes</dd>
+    <dt>Line numbers</dt><dd>A running count added when digitising — <b>not</b> in the printed book and not a reference. Use it to find your place and to match a note to its line, not to cite.</dd>
+    <dt>Source</dt><dd><a href="https://archive.org/details/xenophonsmemorab00xeno" target="_blank" rel="noopener">scanned edition</a></dd>
+    <dt>License</dt><dd>Public domain</dd>
+    
+  </dl>
+  <h3 style="margin-top:18px">Known issues in this text</h3>
+  <p class="credit" style="margin-top:0">Text and commentary were digitised by OCR, anchored to individual words by a neural pass, then post-processed. These are the measured artefacts of that pipeline — the commentary itself is unaltered.</p>
+  <dl><dt>Notes</dt><dd>96</dd><dt>Anchored to a line, not a word</dt><dd>0 · 0.0%</dd><dt>Phrases only partly anchored</dt><dd>18 — a multi-word phrase where not every word is underlined, usually one broken across a line</dd></dl>
+  <p class="credit">Greek text in the public domain. Vocabulary and commentary by Josiah Renick Smith, reused under Public domain; this reading edition is released under the same licence. Word analysis is provided by Alpheios. Not affiliated with or endorsed by the original editor.</p>
+  <div style="display:flex;gap:8px;margin-top:16px">
+    <button class="btn" id="infoReset" style="flex:0 0 auto">Reset display to defaults</button>
+    <button class="btn close" id="infoClose" style="flex:1;margin-top:0">Close</button>
+  </div>
+</dialog>
+
+
+
+
+<dialog id="chnote" data-alpheios-ignore="all">
+  <button class="dlg-x" id="chnoteX" aria-label="Close" title="Close">×</button>
+  <h3>Author’s note on this chapter</h3>
+  <div class="chnotebody" id="chnoteBody"></div>
+  <button class="btn close" id="chnoteClose" style="margin-top:16px;width:100%;border-color:var(--rule);background:transparent;color:var(--ink)">Close</button>
+</dialog>
+
+<script>
+(function(){
+  var root=document.documentElement, LS=localStorage;
+  var pages=[].slice.call(document.querySelectorAll('.pg')), N=pages.length, cur=0;
+  var pop=document.getElementById('pop'), held=null;
+  // підписи колонок — тут, а не в блоці кнопки: sync() кличе applyOrder() ще на
+  // старті, коли var у тому блоці був би undefined (присвоєння не гоїститься).
+  var LABEL={t:'Text',v:'Vocab',n:'Commentary'};
+
+  ['theme','nums','marks','voc','notes','order','flow','vlink','missing','sup'].forEach(function(k){ var v=LS.getItem('k.'+k); if(v) root.dataset[k]=v; });
+  // На вузьких екранах бічні колонки не влазять — ховаємо їх (текст на всю ширину,
+  // коментар/словник з'являються попапом при кліку). Кнопками можна ввімкнути.
+  if(matchMedia('(max-width:900px)').matches){ root.dataset.voc='off'; root.dataset.notes='off'; }
+  var fs=parseFloat(LS.getItem('k.fs')||'21');
+  function applyFs(){ root.style.setProperty('--fs', fs+'px'); }
+  function sync(){
+    document.getElementById('tNums').classList.toggle('on', root.dataset.nums==='on');
+    document.getElementById('tMarks').classList.toggle('on', root.dataset.marks==='on');
+    document.getElementById('tVoc').classList.toggle('on', root.dataset.voc==='on');
+    document.getElementById('tNotes').classList.toggle('on', root.dataset.notes==='on');
+    document.getElementById('tSwap').disabled = !(root.dataset.notes==='on' || root.dataset.voc==='on');
+    document.getElementById('tFlow').classList.toggle('on', root.dataset.flow==='on');
+    document.getElementById('tVlink').classList.toggle('on', root.dataset.vlink==='on');
+    var _tm=document.getElementById('tMissing'); if(_tm) _tm.classList.toggle('on', root.dataset.missing==='on');
+    var _ts=document.getElementById('tSup'); if(_ts) _ts.classList.toggle('on', root.dataset.sup!=='off');
+    if(typeof applyOrder==='function') applyOrder();   // видимі колонки змінились — оновити підпис кнопки
+  }
+  function toggle(k){ root.dataset[k]=root.dataset[k]==='on'?'off':'on'; LS.setItem('k.'+k,root.dataset[k]); sync(); }
+  applyFs(); sync();
+
+  // ── Гортання ───────────────────────────────────────────────────────────────
+  function closeNote(){
+    if(typeof unlit==='function') unlit();
+    pop.style.display='none';
+    if(held){ held.classList.remove('on'); held=null; }
+  }
+  // «Сторінок за раз» — ті самі значення, що в застосунку (READER_PAGE_SPAN_OPTIONS)
+  var SPANS=[1,2,3,4,5,10];
+  var span=parseInt(LS.getItem('k.span')||'1',10);
+  if(SPANS.indexOf(span)<0) span=1;
+  function applySpan(){
+    root.dataset.span = span>1 ? 'many' : 'one';
+    document.getElementById('span').value=String(span);
+    LS.setItem('k.span',span);
+  }
+
+  // Знімок вихідного складу кожної сторінки — щоб після злиття повернути все
+  // на місце точно в тому ж порядку.
+  var snap=pages.map(function(pg){
+    return {
+      lines:[].slice.call(pg.querySelectorAll('.lines > *')),
+      notes:[].slice.call(pg.querySelectorAll('.notes > *')),
+      voc:[].slice.call(pg.querySelectorAll('.voc dl > *'))
+    };
+  });
+  function restoreAll(){
+    pages.forEach(function(pg,i){
+      var L=pg.querySelector('.lines'), N=pg.querySelector('.notes'), V=pg.querySelector('.voc dl');
+      snap[i].lines.forEach(function(n){ L.appendChild(n); });
+      snap[i].notes.forEach(function(n){ N.appendChild(n); });
+      if(V) snap[i].voc.forEach(function(n){ V.appendChild(n); });
+      [].forEach.call(pg.querySelectorAll('.pbrk'),function(n){ n.remove(); });
+    });
+  }
+  function brk(label){ var d=document.createElement('div'); d.className='pbrk'; d.textContent=label; return d; }
+  // зливаємо сторінки cur..cur+span-1 у першу з них
+  function mergeInto(host,from,to){
+    var L=host.querySelector('.lines'), N=host.querySelector('.notes'), V=host.querySelector('.voc dl');
+    var seen={};
+    if(V) [].forEach.call(V.querySelectorAll('dt'),function(dt){ seen[dt.textContent]=1; });
+    for(var i=from+1;i<to;i++){
+      var pg=pages[i], label='page '+pg.dataset.page;
+      if(snap[i].lines.length){ L.appendChild(brk(label)); snap[i].lines.forEach(function(n){ L.appendChild(n); }); }
+      if(snap[i].notes.length){
+        // заголовок «Commentary» у кожної сторінки свій — другий і далі не потрібні
+        snap[i].notes.forEach(function(n){ if(n.tagName!=='H3') N.appendChild(n); });
+      }
+      if(V) snap[i].voc.forEach(function(n){
+        var dt=n.querySelector('dt');
+        if(dt && seen[dt.textContent]) return;      // слово вже є в розвороті
+        if(dt) seen[dt.textContent]=1;
+        V.appendChild(n);
+      });
+    }
+    if(V){
+      // один алфавітний список на весь розворот
+      var items=[].slice.call(V.children);
+      items.sort(function(a,b){
+        var x=(a.querySelector('dt')||{}).textContent||'', y=(b.querySelector('dt')||{}).textContent||'';
+        return x.localeCompare(y,'el');
+      });
+      items.forEach(function(n){ V.appendChild(n); });
+    }
+  }
+  function go(i,push){
+    i=Math.max(0,Math.min(N-1,i));
+    cur=i;
+    restoreAll();
+    var last=Math.min(N,cur+span);
+    for(var k=0;k<N;k++) pages[k].hidden = (k!==cur);   // видно завжди ОДНУ сторінку —
+    if(span>1) mergeInto(pages[cur],cur,last);          // решта вливається в неї
+    document.getElementById('cur').textContent = span>1 ? (cur+1)+"-"+last : String(cur+1);
+    document.getElementById('jump').value=String(cur+1);
+    document.getElementById('prev').disabled=cur===0;
+    document.getElementById('next').disabled=cur+span>=N;
+    closeNote();
+    document.querySelector('.sheet').scrollTop=0;
+    if(push!==false) history.replaceState(null,'','#p'+(cur+1));
+  }
+  document.getElementById('prev').onclick=function(){ go(cur-span); };
+  document.getElementById('next').onclick=function(){ go(cur+span); };
+  document.getElementById('span').onchange=function(){ span=parseInt(this.value,10)||1; applySpan(); go(cur); };
+  document.getElementById('jump').onchange=function(){ go(parseInt(this.value,10)-1); };
+  addEventListener('keydown',function(e){
+    if(e.target.tagName==='SELECT'||e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){ go(cur-span); e.preventDefault(); }
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){ go(cur+span); e.preventDefault(); }
+    // + / - міняють кількість сторінок, як у застосунку
+    if(e.key==='+'||e.key==='='){ span=SPANS[Math.min(SPANS.length-1,SPANS.indexOf(span)+1)]; applySpan(); go(cur); e.preventDefault(); }
+    if(e.key==='-'){ span=SPANS[Math.max(0,SPANS.indexOf(span)-1)]; applySpan(); go(cur); e.preventDefault(); }
+    if(e.key==='Escape'){
+      // Escape знімає по одному шару: попап → закріплена підсвітка → плашка
+      if(pop.style.display==='block') closeNote();
+      else if(pinned) unlit();
+      else if(root.dataset.focus==='on') setFocus(false);
+    }
+  });
+
+  // ── Коментар: ОДИНАРНИЙ клік по слову. Alpheios слухає подвійний, тож вони
+  //    не конфліктують. Попап стає біля слова — оку нікуди їхати, і внизу не
+  //    доводиться тримати постійну смугу. ──────────────────────────────────────
+  // Наведення — ТИМЧАСОВА підсвітка: гасне, щойно відвів. Клік — закріплює,
+  // поки не знімеш. Липка підсвітка на наведення дратує: прибрати її нічим.
+  var litSn=null, litWords=[], pinned=null;
+  // підсвічуємо ВСІ слова звороту (одна нотатка = кілька слів через доанкорування),
+  // а не лише те, на яке навели. Двобічно: наведення на нотатку теж світить слова.
+  function firstNid(s){ return (s||'').split(' ')[0]; }
+  function paintWords(nidStr){   // nidStr may list кілька нотаток («в оба»)
+    litWords.forEach(function(w){ w.classList.remove('wlit'); });
+    litWords = [];
+    (nidStr||'').split(' ').filter(Boolean).forEach(function(nid){
+      [].slice.call(document.querySelectorAll('.w[data-n~="'+nid+'"]')).forEach(function(w){ if(litWords.indexOf(w)<0) litWords.push(w); });
+    });
+    litWords.forEach(function(w){ w.classList.add('wlit'); });
+  }
+  function paint(sn){
+    if(litSn && litSn!==sn) litSn.classList.remove('lit');
+    litSn=sn || null;
+    if(sn) sn.classList.add('lit');
+    paintWords(sn ? sn.id : null);
+  }
+  function unlit(){ pinned=null; paint(null); }
+  function hoverOff(){ paint(pinned); }        // повертаємось до закріпленої, якщо є
+  function litInColumn(nid, opts){
+    var sn=document.getElementById(nid);
+    if(!sn) return false;
+    if(opts && opts.pin) pinned=sn;
+    paint(sn);
+    // клік — свідома дія: тягнемо нотатку в центр колонки, бо стовпчик буває
+    // на сотні рядків. Наведення лишається делікатним, інакше колонка сіпається.
+    if(opts && opts.pin) sn.scrollIntoView({block:'center'});
+    else if(opts && opts.scroll) sn.scrollIntoView({block:'nearest'});
+    return true;
+  }
+  // Вміст попапа — те, чого зараз НЕ видно в колонках: коментар (якщо колонка
+  // коментаря схована) + словникова стаття (якщо схований словник). Схований словник +
+  // клік на слово = стаття у попапі; є ще й коментар — виводимо разом.
+  function popupContentFor(w){
+    var parts=[];
+    if(root.dataset.notes!=='on' && w.dataset.n){
+      w.dataset.n.split(' ').filter(Boolean).forEach(function(nid){   // обидва коментарі («в оба»)
+        var src=document.getElementById(nid);
+        if(src) parts.push('<div class="pop-sec">'+(src.querySelector('.snb')||src).innerHTML+'</div>');
+      });
+    }
+    if(root.dataset.voc!=='on' && w.dataset.v){
+      var seen={};
+      w.dataset.v.split(' ').forEach(function(id){
+        if(seen[id]) return; seen[id]=1;
+        var e=document.getElementById(id);
+        if(e) parts.push('<div class="pop-sec pop-voc"><b>'+e.querySelector('dt').innerHTML+'</b> '+e.querySelector('dd').innerHTML+'</div>');
+      });
+    }
+    return parts.join('');
+  }
+  function openNote(w){
+    var content=popupContentFor(w);
+    if(content){
+      if(held) held.classList.remove('on');
+      held=w; w.classList.add('on');
+      pop.innerHTML='<button class="x" aria-label="Close">×</button>'+content;
+      pop.style.display='block';
+      pop.style.left='0px'; pop.style.top='0px';
+      var r=w.getBoundingClientRect(), b=pop.getBoundingClientRect();
+      var left=Math.min(Math.max(8, r.left-12), innerWidth-b.width-8);
+      // під словом, а якщо не влазить — над ним; саме слово не перекриваємо
+      var top = (r.bottom+10+b.height<=innerHeight) ? r.bottom+10 : Math.max(8, r.top-10-b.height);
+      pop.style.left=left+'px'; pop.style.top=top+'px';
+      return;
+    }
+    // нема прихованого вмісту — колонка коментаря видима, тож закріплюємо в ній
+    if(w.dataset.n && root.dataset.notes==='on'){
+      var fn=firstNid(w.dataset.n);
+      if(pinned && pinned.id===fn) unlit();
+      else litInColumn(fn,{scroll:true,pin:true});
+    }
+  }
+  document.addEventListener('mouseover',function(e){
+    var w=e.target.closest('.w');
+    if(w){
+      // колонка коментаря є — світимо нотатку й слова; нема — хоч слова звороту
+      if(root.dataset.notes==='on'){ litInColumn(firstNid(w.dataset.n),{scroll:true}); paintWords(w.dataset.n); }
+      else paintWords(w.dataset.n);
+      return;
+    }
+    if(root.dataset.notes!=='on'){ paintWords(null); return; }
+    var sn=e.target.closest('.sn');
+    if(sn){ paint(sn); return; }
+    hoverOff();                     // пішли геть від слова й від нотатки — гасимо
+  });
+  document.addEventListener('mouseleave',function(){ hoverOff(); });
+
+  // ── Фіча 2: слово↔стаття словника. Наведення світить обидва боки (двобічно) і
+  //    незалежно від коментаря. Працює лише коли ввімкнено кнопкою «Link». ──────
+  var vlitEls=[];
+  function clearVlit(){ vlitEls.forEach(function(el){ el.classList.remove('vlit'); }); vlitEls=[]; }
+  // Наведення на СЛОВО — світимо лише це слово + його статті, і «пушимо» словник
+  // праворуч до статті (як коментар). НЕ підсвічуємо всі інші повтори тієї леми.
+  function litFromWord(w){
+    clearVlit();
+    if(root.dataset.vlink!=='on'||!w||!w.dataset.v) return;
+    w.classList.add('vlit'); vlitEls.push(w);
+    var first=null;
+    w.dataset.v.split(' ').forEach(function(id){
+      var e=document.getElementById(id);
+      if(e){ e.classList.add('vlit'); vlitEls.push(e); if(!first) first=e; }
+    });
+    if(first && first.offsetParent!==null) first.scrollIntoView({block:'nearest'});
+  }
+  // Наведення на СТАТТЮ — світимо статтю + УСІ слова цієї леми в тексті.
+  function litFromEntry(d){
+    clearVlit();
+    if(root.dataset.vlink!=='on'||!d||!d.id) return;
+    d.classList.add('vlit'); vlitEls.push(d);
+    [].forEach.call(document.querySelectorAll('[data-v~="'+d.id+'"]'), function(w){ w.classList.add('vlit'); vlitEls.push(w); });
+  }
+  document.addEventListener('mouseover',function(e){
+    if(root.dataset.vlink!=='on'){ clearVlit(); return; }
+    var w=e.target.closest('[data-v]');
+    if(w){ litFromWord(w); return; }
+    var d=e.target.closest('.voc dl > div');
+    if(d && d.id){ litFromEntry(d); return; }
+    clearVlit();
+  });
+
+  document.addEventListener('click',function(e){
+    if(!e.target || typeof e.target.closest!=='function'){ closeNote(); return; }
+    if(e.target.closest('#pop .x')){ closeNote(); return; }
+    if(e.target.closest('#pop')) return;
+    // .w — слово з коментарем; [data-v] — слово зі словниковою статтею (для попапа,
+    // коли словник схований). closest ловить обидва.
+    var w=e.target.closest('.w,[data-v]');
+    if(w){ if(w===held) closeNote(); else openNote(w); return; }
+    closeNote();
+  });
+  // подвійний клік — це Alpheios; свій попап прибираємо, щоб не заважав
+  document.addEventListener('dblclick',function(){ closeNote(); });
+
+  var allDlg=document.getElementById('allnotes');
+  document.getElementById('tAll').onclick=function(){
+    var col=pages[cur].querySelectorAll('.notes .sn');
+    document.getElementById('allnotesBody').innerHTML =
+      [].map.call(col,function(d){ return '<div class="body">'+d.querySelector('.snb').innerHTML+'</div>'; }).join('')
+      || '<p style="color:var(--muted)">No notes on this page.</p>';
+    if(allDlg.showModal) allDlg.showModal(); else allDlg.setAttribute('open','');
+  };
+  document.getElementById('allClose').onclick=function(){ if(allDlg.close) allDlg.close(); else allDlg.removeAttribute('open'); };
+  document.getElementById('tVoc').onclick=function(){ toggle('voc'); };
+  document.getElementById('tNotes').onclick=function(){ toggle('notes'); closeNote(); };
+  // Кнопка тасує ЛИШЕ видимі колонки: раніше вона крутила всі шість перестановок
+  // трьох, тож при вимкненому словнику чи коментарі клацання наче нічого не робило
+  // (переставлялася прихована колонка). Тепер — усі перестановки саме видимих.
+  function visibleCols(){
+    return (root.dataset.order||'tvn').split('').filter(function(c){
+      return c==='t' || (c==='v' && root.dataset.voc==='on') || (c==='n' && root.dataset.notes==='on');
+    });
+  }
+  function perms(a){
+    if(a.length<2) return [a.slice()];
+    var out=[];
+    a.forEach(function(x,i){
+      perms(a.slice(0,i).concat(a.slice(i+1))).forEach(function(p){ out.push([x].concat(p)); });
+    });
+    return out;
+  }
+  function applyOrder(){
+    var vis=visibleCols();
+    document.getElementById('tSwap').title='Order: '+vis.map(function(c){return LABEL[c];}).join(' · ')+' — click to cycle';
+  }
+  document.getElementById('tSwap').onclick=function(){
+    var vis=visibleCols();
+    if(vis.length<2) return;                       // одна колонка — тасувати нічого
+    // Перестановки будуємо з ФІКСОВАНОЇ основи, а не з поточного порядку: інакше
+    // поточний завжди перший у списку й кнопка лише пінгувала між двома станами.
+    var base=['t','v','n'].filter(function(c){ return vis.indexOf(c)>=0; });
+    var all=perms(base).map(function(p){ return p.join(''); });
+    var next=all[(all.indexOf(vis.join(''))+1)%all.length];
+    var hidden=['t','n','v'].filter(function(c){ return next.indexOf(c)<0; });
+    root.dataset.order=next+hidden.join('');        // приховані — у хвіст, слот байдужий
+    LS.setItem('k.order', root.dataset.order); applyOrder();
+  };
+  applyOrder();
+  document.getElementById('tFlow').onclick=function(){ toggle('flow'); };
+  // Link / +gloss: обидві потребують видимого словника — умикаємо його заразом.
+  document.getElementById('tVlink').onclick=function(){
+    if(root.dataset.vlink!=='on'&&root.dataset.voc!=='on') toggle('voc');
+    toggle('vlink');
+    if(root.dataset.vlink!=='on') clearVlit();
+  };
+  var _tMissing=document.getElementById('tMissing');
+  if(_tMissing) _tMissing.onclick=function(){
+    if(root.dataset.missing!=='on'&&root.dataset.voc!=='on') toggle('voc');
+    toggle('missing');
+  };
+  var _tSup=document.getElementById('tSup');
+  if(_tSup) _tSup.onclick=function(){
+    root.dataset.sup = root.dataset.sup==='off' ? 'on' : 'off';
+    LS.setItem('k.sup', root.dataset.sup); sync();
+  };
+  function setFocus(on){ root.dataset.focus = on?'on':'off'; }
+  document.getElementById('tFocus').onclick  = function(){ setFocus(true); };
+  document.getElementById('unfocus').onclick = function(){ setFocus(false); };
+
+  document.getElementById('tPlus').onclick =function(){ fs=Math.min(30,fs+1); LS.setItem('k.fs',fs); applyFs(); };
+  document.getElementById('tMinus').onclick=function(){ fs=Math.max(15,fs-1); LS.setItem('k.fs',fs); applyFs(); };
+  document.getElementById('tNums').onclick =function(){ toggle('nums'); };
+  document.getElementById('tMarks').onclick=function(){ toggle('marks'); };
+  document.getElementById('tTheme').onclick=function(){
+    var o=['sepia','light','dark'], i=o.indexOf(root.dataset.theme);
+    root.dataset.theme=o[(i+1)%o.length]; LS.setItem('k.theme',root.dataset.theme);
+  };
+
+  // ── Alpheios: єдиний аналізатор форм. Наведення — наше, клік — його. ────────
+  var alphState='off', alphBtn=document.getElementById('tAlph');
+  function alphLabel(){ alphBtn.textContent = alphState==='loading'?'α …':'α'; alphBtn.classList.toggle('on', alphState==='on'); }
+  function loadAlpheios(){
+    if(alphState!=='off') return;
+    alphState='loading'; alphLabel();
+    var css=document.createElement('link'); css.rel='stylesheet';
+    css.href='https://cdn.jsdelivr.net/npm/alpheios-components@latest/dist/style/style-components.min.css';
+    document.head.appendChild(css);
+    import('https://cdn.jsdelivr.net/npm/alpheios-embedded@latest/dist/alpheios-embedded.min.js').then(function(){
+      return window.AlpheiosEmbed.importDependencies({mode:'cdn'});
+    }).then(function(E){
+      new E({clientId:'exocortex-greek-commentaries', textLangCode:'grc'}).activate();
+      alphState='on'; alphLabel(); LS.setItem('k.alph','on');
+    }).catch(function(err){ console.error(err); alphState='off'; alphLabel(); LS.removeItem('k.alph'); });
+  }
+  alphBtn.onclick=function(){ if(alphState==='on'){ LS.removeItem('k.alph'); location.reload(); return; } loadAlpheios(); };
+  if(LS.getItem('k.alph')==='on') loadAlpheios();
+  alphLabel();
+
+  function dlg(id,openBtn,closeBtn){
+    var d=document.getElementById(id), o=document.getElementById(openBtn), c=document.getElementById(closeBtn);
+    if(!d||!o) return;   // «Core» відсутній у H&N/патристиків — тихо пропускаємо
+    o.onclick=function(){ if(d.showModal) d.showModal(); else d.setAttribute('open',''); };
+    if(c) c.onclick=function(){ if(d.close) d.close(); else d.removeAttribute('open'); };
+  }
+  dlg('info','tInfo','infoClose'); dlg('core','tCore','coreClose'); dlg('intro','tIntro','introClose'); dlg('abbr','tAbbr','abbrClose');
+  // Кнопка «коментар автора до глави» біля назви → модалка з повним оглядом.
+  (function(){
+    var cd=document.getElementById('chnote'), cb=document.getElementById('chnoteBody');
+    if(!cd||!cb) return;
+    document.addEventListener('click',function(e){
+      var b=e.target.closest&&e.target.closest('.chnote-btn'); if(!b) return;
+      var src=document.getElementById(b.getAttribute('data-src'));
+      cb.innerHTML=src?src.innerHTML:'';
+      if(cd.showModal) cd.showModal(); else cd.setAttribute('open','');
+    });
+    var close=function(){ if(cd.close) cd.close(); else cd.removeAttribute('open'); };
+    var x=document.getElementById('chnoteX'), c=document.getElementById('chnoteClose');
+    if(x) x.onclick=close; if(c) c.onclick=close;
+  })();
+  [['core','coreX'],['info','infoX'],['allnotes','allX'],['intro','introX'],['abbr','abbrX']].forEach(function(p){
+    var d=document.getElementById(p[0]), x=document.getElementById(p[1]);
+    if(!d||!x) return;
+    x.onclick=function(){ if(d.close) d.close(); else d.removeAttribute('open'); };
+  });
+  // Скидання вигляду: викидаємо всі збережені налаштування й перезавантажуємось —
+  // тоді застосуються дефолти з <html>. Зручно для тестування.
+  document.getElementById('infoReset').onclick=function(){
+    ['theme','nums','marks','voc','notes','order','flow','fs','span'].forEach(function(k){ LS.removeItem('k.'+k); });
+    location.reload();
+  };
+
+  var m=location.hash.match(/^#p(\d+)$/);
+  applySpan();
+  go(m?parseInt(m[1],10)-1:0,false);
+})();
+</script>
+</body>
+</html>
